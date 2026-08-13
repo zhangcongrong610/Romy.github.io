@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/15122/.claude/skills/openspec-propose/**)",
+      "Bash(python *)",
+      "Bash(curl -s -o /dev/null -w \"index.html: %{http_code} \\(%{size_download} bytes\\)\\\\n\" http://127.0.0.1:8000/index.html)",
+      "Bash(curl -s -o /dev/null -w \"style.css: %{http_code} \\(%{size_download} bytes\\)\\\\n\" http://127.0.0.1:8000/style.css)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Get-Item \"D:\\\\喵喵工作台\\\\_verify_style.png\" | Select-Object Length, LastWriteTime; Add-Type -AssemblyName System.Drawing; $img = [System.Drawing.Image]::FromFile\\(\"D:\\\\喵喵工作台\\\\_verify_style.png\"\\); Write-Output \"Dimensions: $\\($img.Width\\)x$\\($img.Height\\)\"; $img.Dispose\\(\\))"
+    ]
+  }
+}

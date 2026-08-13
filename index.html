@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)https://a49a52fd39d8a00bf.bj10.agentos-app.net/ -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>喵喵工作台</title>
+  <link rel="stylesheet" href="./style.css">
+<script src="./喵喵工作台_files/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'ade41555f1524864b60ec37eedc30c94'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+  <div id="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="nav-item active" data-key="desktop" onclick="switchPage(&#39;desktop&#39;)">
+          <div class="icon">🏠</div>
+          <div class="label">桌面</div>
+        </div>
+      
+        <div class="nav-item " data-key="recipe" onclick="switchPage(&#39;recipe&#39;)">
+          <div class="icon">🍳</div>
+          <div class="label">菜谱</div>
+        </div>
+      
+        <div class="nav-item " data-key="travel" onclick="switchPage(&#39;travel&#39;)">
+          <div class="icon">✈️</div>
+          <div class="label">旅游</div>
+        </div>
+      
+        <div class="nav-item " data-key="purchase" onclick="switchPage(&#39;purchase&#39;)">
+          <div class="icon">🛒</div>
+          <div class="label">购入</div>
+        </div>
+      
+        <div class="nav-item " data-key="bill" onclick="switchPage(&#39;bill&#39;)">
+          <div class="icon">💰</div>
+          <div class="label">记账</div>
+        </div>
+      
+        <div class="nav-item " data-key="memory" onclick="switchPage(&#39;memory&#39;)">
+          <div class="icon">💝</div>
+          <div class="label">纪念</div>
+        </div>
+      
+        <div class="nav-item " data-key="period" onclick="switchPage(&#39;period&#39;)">
+          <div class="icon">🌸</div>
+          <div class="label">经期</div>
+        </div>
+      
+        <div class="nav-item " data-key="diet" onclick="switchPage(&#39;diet&#39;)">
+          <div class="icon">🔥</div>
+          <div class="label">减脂</div>
+        </div>
+      
+        <div class="nav-item " data-key="calendar" onclick="switchPage(&#39;calendar&#39;)">
+          <div class="icon">📅</div>
+          <div class="label">日历</div>
+        </div>
+      </aside>
+    <main class="main" id="main">
+      <!-- 桌面 -->
+      <section class="page active" data-page="desktop">
+        <div class="clock-wrap">
+          <div class="greeting" id="greeting">晚上好，喵喵 ~</div>
+          <div class="clock" id="clock">18:25</div>
+          <div class="date-line" id="dateLine">2026年8月2日 星期日</div>
+          <div class="weather-line" id="weatherLine">📍 北京 · 🌦️ 小毛毛雨 29°C</div>
+        </div>
+        <div class="quote-box">
+          <div class="quote-text">"人可以被毁灭，但不可以被打败。"</div>
+          <div class="quote-author">—— 海明威</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✅ 今日待办</div>
+            <button class="btn btn-sm" onclick="openTodoModal()">+ 添加</button>
+          </div>
+          <div id="todoList">
+        <div style="margin-bottom:12px;font-size:13px;color:var(--text-secondary);">
+          已完成 0 / 1
+          <span style="display:inline-block;width:120px;height:8px;background:var(--surface-2);border-radius:4px;margin-left:8px;vertical-align:middle;overflow:hidden;">
+            <span style="display:block;height:100%;width:0%;background:var(--accent);border-radius:4px;transition:width .3s;"></span>
+          </span>
+        </div>
+      
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteTodo(&#39;cal_1&#39;)">🗑️ 删除</div>
+          <div class="swipe-content purchase-item ">
+            <div class="purchase-check " onclick="event.stopPropagation();toggleTodo(&#39;cal_1&#39;)"></div>
+            <div class="purchase-info">
+              <div class="purchase-title" style="">📅 体检 — 早上空腹，带身份证</div>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+      </section>
+
+      <!-- 菜谱 -->
+      <section class="page" data-page="recipe">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📚 我的菜谱库</div>
+            <button class="btn" onclick="openRecipeModal()">+ 添加菜品</button>
+          </div>
+          <div id="recipeList">
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteRecipe(1)">🗑️ 删除</div>
+          <div class="swipe-content card recipe-card" onclick="editRecipe(1)" data-id="1">
+            <div class="recipe-title">番茄炒蛋</div>
+            <div class="recipe-meta">素菜</div>
+            <div class="recipe-meta">难度 <span class="stars">★☆☆☆☆</span></div>
+            <div class="recipe-meta">还没有做过记录</div>
+            <div class="ingredients">🥬 鸡蛋3个、番茄2个、葱姜蒜少许、盐、糖</div>
+            <div class="recipe-actions">
+              <button class="btn btn-sm" onclick="event.stopPropagation();cookRecipe(1)">🍳 今天做了</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteRecipe(2)">🗑️ 删除</div>
+          <div class="swipe-content card recipe-card" onclick="editRecipe(2)" data-id="2">
+            <div class="recipe-title">红烧排骨</div>
+            <div class="recipe-meta">荤菜</div>
+            <div class="recipe-meta">难度 <span class="stars">★★★☆☆</span></div>
+            <div class="recipe-meta">还没有做过记录</div>
+            <div class="ingredients">🥬 排骨500g、生抽、老抽、冰糖、八角、桂皮、姜片、料酒</div>
+            <div class="recipe-actions">
+              <button class="btn btn-sm" onclick="event.stopPropagation();cookRecipe(2)">🍳 今天做了</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteRecipe(3)">🗑️ 删除</div>
+          <div class="swipe-content card recipe-card" onclick="editRecipe(3)" data-id="3">
+            <div class="recipe-title">蛋炒饭</div>
+            <div class="recipe-meta">主食</div>
+            <div class="recipe-meta">难度 <span class="stars">★★☆☆☆</span></div>
+            <div class="recipe-meta">还没有做过记录</div>
+            <div class="ingredients">🥬 隔夜米饭、鸡蛋2个、火腿丁、豌豆、玉米粒、葱花、盐</div>
+            <div class="recipe-actions">
+              <button class="btn btn-sm" onclick="event.stopPropagation();cookRecipe(3)">🍳 今天做了</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+      </section>
+
+      <!-- 旅游 -->
+      <section class="page" data-page="travel">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">🗺️</div><div><div class="stat-value" id="statTotal">1</div><div class="stat-label">目的地总数</div></div></div>
+          <div class="stat-card"><div class="stat-icon">📌</div><div><div class="stat-value" id="statWant">1</div><div class="stat-label">想去</div></div></div>
+          <div class="stat-card"><div class="stat-icon">✅</div><div><div class="stat-value" id="statVisited">0</div><div class="stat-label">已去过</div></div></div>
+          <div class="stat-card"><div class="stat-icon">📍</div><div><div class="stat-value" id="statRegions">1</div><div class="stat-label">覆盖地区</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🗺️ 我的目的地</div>
+            <button class="btn" onclick="openTravelModal()">+ 添加目的地</button>
+          </div>
+          <div class="filter-bar" id="travelFilters">
+            <span class="badge active" data-filter="all">🗺️ 全部</span>
+            <span class="badge" data-filter="want">📌 想去</span>
+            <span class="badge" data-filter="visited">✅ 已去过</span>
+          </div>
+          <div id="travelList">
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteTravel(1)">🗑️ 删除</div>
+          <div class="swipe-content card destination-card" onclick="editTravel(1)">
+            <div class="dest-header">
+              <div>
+                <div class="dest-title">青甘大环线</div>
+                <div class="dest-location">📍 西宁/兰州</div>
+              </div>
+              <div class="stars">★★★☆☆</div>
+            </div>
+            <div class="dest-info">
+              <div class="dest-info-item">🗓️ 最佳季节 <b>9-10</b></div>
+              <div class="dest-info-item">📅 推荐天数 <b>7</b></div>
+              <div class="dest-info-item">💰 预算 <b>4000-5000</b></div>
+            </div>
+            <div class="dest-section"><div class="dest-section-title">🎯 必玩景点</div><div class="dest-section-text">青海湖/茶卡盐湖/察尔汗盐湖/翡翠湖/黑独山/敦煌莫高窟/敦煌鸣沙山/张掖七彩丹霞</div></div>
+            <div class="dest-section"><div class="dest-section-title">🍜 美食推荐</div><div class="dest-section-text">手抓羊肉/兰州牛肉面</div></div>
+            <div class="dest-section"><div class="dest-section-title">💡 实用贴士</div><div class="dest-section-text">防晒霜，太阳镜，草帽，面膜</div></div>
+            <div class="recipe-actions" style="margin-top:14px;">
+              <button class="btn btn-sm" onclick="event.stopPropagation();markVisited(1)">✅ 标记为已去过</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="card">
+          <div class="card-title">✈️ 四大热门目的地参考攻略</div>
+          <div class="card-sub" style="margin-top:10px;">▶ 🏜️ 青甘大环线 — 西北旷野风光（7天6晚 · ¥6000）</div>
+        </div>
+      </section>
+
+      <!-- 购入 -->
+      <section class="page" data-page="purchase">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">🛒</div><div><div class="stat-value" id="statAllItems">1</div><div class="stat-label">全部物品</div></div></div>
+          <div class="stat-card"><div class="stat-icon">⏳</div><div><div class="stat-value" id="statPending">1</div><div class="stat-label">待购买</div></div></div>
+          <div class="stat-card"><div class="stat-icon">✅</div><div><div class="stat-value" id="statDone">0</div><div class="stat-label">已完成</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🛒 近期购入清单</div>
+            <button class="btn" onclick="openPurchaseModal()">+ 添加物品</button>
+          </div>
+          <div class="filter-bar filter-grid" id="purchaseFilters">
+            <span class="badge active" data-filter="all">📋 全部</span>
+            <span class="badge" data-filter="daily">🥬 每日菜品</span>
+            <span class="badge" data-filter="supply">🧴 日常用品</span>
+            <span class="badge" data-filter="snack">🍪 零食饮料</span>
+            <span class="badge" data-filter="other">📦 其他</span>
+          </div>
+          <div id="purchaseList">
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deletePurchase(1)">🗑️ 删除</div>
+          <div class="swipe-content purchase-item ">
+            <div class="purchase-check " onclick="event.stopPropagation();togglePurchase(1)"></div>
+            <div class="purchase-info">
+              <div class="purchase-title">旅行包，抽纸</div>
+              <div class="purchase-meta">📦 其他 · 2026-08-01</div>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+      </section>
+
+      <!-- 记账 -->
+      <section class="page" data-page="bill">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">💸</div><div><div class="stat-value" id="statMonthOut">¥1000.0</div><div class="stat-label">本月支出</div></div></div>
+          <div class="stat-card"><div class="stat-icon">💵</div><div><div class="stat-value" id="statMonthIn">¥123.0</div><div class="stat-label">本月收入</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🏦</div><div><div class="stat-value" id="statMonthSave">¥0.0</div><div class="stat-label">本月存入</div></div></div>
+          <div class="stat-card"><div class="stat-icon">💰</div><div><div class="stat-value" id="statMonthBalance">¥-877.0</div><div class="stat-label">本月结余</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px;">📋 支出分类统计</div>
+          <div id="billCategoryStats">
+          <div class="bill-cat-stat">
+            <div class="bill-cat-icon">🚗</div>
+            <div class="bill-cat-name">交通</div>
+            <div class="bill-cat-bar"><div class="bill-cat-bar-fill" style="width:100%"></div></div>
+            <div class="bill-cat-amount">¥1000.0</div>
+          </div>
+        </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 收支记录</div>
+            <button class="btn" onclick="openBillModal()">+ 记一笔</button>
+          </div>
+          <div class="filter-bar filter-grid" id="billFilters">
+            <span class="badge active" data-filter="all">📋 全部</span>
+            <span class="badge" data-filter="expense">💸 支出</span>
+            <span class="badge" data-filter="income">💵 收入</span>
+            <span class="badge" data-filter="save">🏦 存入</span>
+          </div>
+          <div id="billList">
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteBill(1)">🗑️ 删除</div>
+          <div class="swipe-content bill-list-item" onclick="editBill(1)">
+            <div class="bill-icon-wrap income">💵</div>
+            <div class="bill-info">
+              <div class="bill-title">工资</div>
+              <div class="bill-meta">
+                <span class="bill-type-tag income">收入</span>
+                工资 · 2026-08-01
+              </div>
+            </div>
+            <div class="bill-amount income">+¥123.0</div>
+          </div>
+        </div>
+      
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteBill(2)">🗑️ 删除</div>
+          <div class="swipe-content bill-list-item" onclick="editBill(2)">
+            <div class="bill-icon-wrap expense">💸</div>
+            <div class="bill-info">
+              <div class="bill-title">路费</div>
+              <div class="bill-meta">
+                <span class="bill-type-tag expense">支出</span>
+                交通 · 2026-08-01
+              </div>
+            </div>
+            <div class="bill-amount expense">-¥1000.0</div>
+          </div>
+        </div>
+      </div>
+        </div>
+      </section>
+
+      <!-- 纪念 -->
+      <section class="page" data-page="memory">
+        <div class="stats-grid">
+          <div class="stat-card" style="cursor:pointer;" onclick="setMemoryFilter(&#39;all&#39;)"><div class="stat-icon">💝</div><div><div class="stat-value" id="statMemoryTotal">5</div><div class="stat-label">纪念日总数</div></div></div>
+          <div class="stat-card" style="cursor:pointer;" onclick="setMemoryFilter(&#39;week&#39;)"><div class="stat-icon">⏰</div><div><div class="stat-value" id="statMemoryWeek">1</div><div class="stat-label">7天内到来</div></div></div>
+          <div class="stat-card" style="cursor:pointer;" onclick="setMemoryFilter(&#39;month&#39;)"><div class="stat-icon">📅</div><div><div class="stat-value" id="statMemoryMonth">1</div><div class="stat-label">本月到来</div></div></div>
+          <div class="stat-card" style="cursor:pointer;" onclick="setMemoryFilter(&#39;past&#39;)"><div class="stat-icon">✅</div><div><div class="stat-value" id="statMemoryPast">1</div><div class="stat-label">今年已过</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 我的纪念日</div>
+            <button class="btn" onclick="openMemoryModal()">+ 添加纪念日</button>
+          </div>
+          <div id="memoryList">
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteMemory(1)">🗑️ 删除</div>
+          <div class="swipe-content memory-row " onclick="editMemory(1)">
+            <div class="memory-icon">🎂</div>
+            <div class="memory-body">
+              <div class="memory-title">爸爸生日</div>
+              <div class="memory-meta">生日 · 8月4日 农历廿二 · 每年重复</div>
+            </div>
+            <div class="memory-days">
+              <div class="memory-days-num">2</div><div class="memory-days-label">天后到来</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteMemory(5)">🗑️ 删除</div>
+          <div class="swipe-content memory-row " onclick="editMemory(5)">
+            <div class="memory-icon">❤️</div>
+            <div class="memory-body">
+              <div class="memory-title">和喵喵在一起</div>
+              <div class="memory-meta">恋爱纪念 · 10月1日 农历廿一 · 纪念日快乐 · 每年重复</div>
+            </div>
+            <div class="memory-days">
+              <div class="memory-days-num">60</div><div class="memory-days-label">天后到来</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteMemory(2)">🗑️ 删除</div>
+          <div class="swipe-content memory-row " onclick="editMemory(2)">
+            <div class="memory-icon">🎂</div>
+            <div class="memory-body">
+              <div class="memory-title">我的生日</div>
+              <div class="memory-meta">生日 · 11月2日 农历廿四 · 每年重复</div>
+            </div>
+            <div class="memory-days">
+              <div class="memory-days-num">92</div><div class="memory-days-label">天后到来</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteMemory(3)">🗑️ 删除</div>
+          <div class="swipe-content memory-row " onclick="editMemory(3)">
+            <div class="memory-icon">🎂</div>
+            <div class="memory-body">
+              <div class="memory-title">妈妈生日</div>
+              <div class="memory-meta">生日 · 11月23日 农历十五 · 每年重复</div>
+            </div>
+            <div class="memory-days">
+              <div class="memory-days-num">113</div><div class="memory-days-label">天后到来</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteMemory(4)">🗑️ 删除</div>
+          <div class="swipe-content memory-row " onclick="editMemory(4)">
+            <div class="memory-icon">🎂</div>
+            <div class="memory-body">
+              <div class="memory-title">姐姐生日</div>
+              <div class="memory-meta">生日 · 4月9日 农历廿二 · 每年重复</div>
+            </div>
+            <div class="memory-days">
+              <div class="memory-days-num" style="color:var(--text-secondary);font-size:16px;">已过</div><div class="memory-days-label">今年</div>
+            </div>
+          </div>
+        </div></div>
+        </div>
+      </section>
+
+      <!-- 经期 -->
+      <section class="page" data-page="period">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🌸 经期记录</div>
+            <button class="btn btn-sm" onclick="periodCalToday()">今</button>
+          </div>
+          <div id="periodCalendar">
+        <div class="mini-cal">
+          <div class="mini-cal-header">
+            <div class="mini-cal-title">2026年 8月</div>
+            <div class="mini-cal-nav">
+              <button onclick="periodCalPrev()">‹</button>
+              <button onclick="periodCalToday()">今</button>
+              <button onclick="periodCalNext()">›</button>
+            </div>
+          </div>
+          <div class="mini-cal-grid">
+            <div class="mini-cal-dow">日</div><div class="mini-cal-dow">一</div><div class="mini-cal-dow">二</div><div class="mini-cal-dow">三</div><div class="mini-cal-dow">四</div><div class="mini-cal-dow">五</div><div class="mini-cal-dow">六</div>
+      <div class="mini-cal-day other-month">26</div><div class="mini-cal-day other-month">27</div><div class="mini-cal-day other-month">28</div><div class="mini-cal-day other-month">29</div><div class="mini-cal-day other-month">30</div><div class="mini-cal-day other-month">31</div><div class="mini-cal-day" title="六月十九"><span>1</span><span style="font-size:9px;opacity:.6;">六十九</span></div><div class="mini-cal-day today" title="六月二十"><span>2</span><span style="font-size:9px;opacity:.6;">六二十</span></div><div class="mini-cal-day" title="六月廿一"><span>3</span><span style="font-size:9px;opacity:.6;">六廿一</span></div><div class="mini-cal-day" title="六月廿二"><span>4</span><span style="font-size:9px;opacity:.6;">六廿二</span></div><div class="mini-cal-day" title="六月廿三"><span>5</span><span style="font-size:9px;opacity:.6;">六廿三</span></div><div class="mini-cal-day" title="六月廿四"><span>6</span><span style="font-size:9px;opacity:.6;">六廿四</span></div><div class="mini-cal-day" title="六月廿五"><span>7</span><span style="font-size:9px;opacity:.6;">六廿五</span></div><div class="mini-cal-day" title="六月廿六"><span>8</span><span style="font-size:9px;opacity:.6;">六廿六</span></div><div class="mini-cal-day" title="六月廿七"><span>9</span><span style="font-size:9px;opacity:.6;">六廿七</span></div><div class="mini-cal-day" title="六月廿八"><span>10</span><span style="font-size:9px;opacity:.6;">六廿八</span></div><div class="mini-cal-day" title="六月廿九"><span>11</span><span style="font-size:9px;opacity:.6;">六廿九</span></div><div class="mini-cal-day" title="六月三十"><span>12</span><span style="font-size:9px;opacity:.6;">六三十</span></div><div class="mini-cal-day" title="七月初一"><span>13</span><span style="font-size:9px;opacity:.6;">七初一</span></div><div class="mini-cal-day" title="七月初二"><span>14</span><span style="font-size:9px;opacity:.6;">七初二</span></div><div class="mini-cal-day" title="七月初三"><span>15</span><span style="font-size:9px;opacity:.6;">七初三</span></div><div class="mini-cal-day" title="七月初四"><span>16</span><span style="font-size:9px;opacity:.6;">七初四</span></div><div class="mini-cal-day predict" title="七月初五 · 预测经期"><span>17</span><span style="font-size:9px;opacity:.6;">七初五</span></div><div class="mini-cal-day predict" title="七月初六 · 预测经期"><span>18</span><span style="font-size:9px;opacity:.6;">七初六</span></div><div class="mini-cal-day predict" title="七月初七 · 预测经期"><span>19</span><span style="font-size:9px;opacity:.6;">七初七</span></div><div class="mini-cal-day predict" title="七月初八 · 预测经期"><span>20</span><span style="font-size:9px;opacity:.6;">七初八</span></div><div class="mini-cal-day predict" title="七月初九 · 预测经期"><span>21</span><span style="font-size:9px;opacity:.6;">七初九</span></div><div class="mini-cal-day" title="七月初十"><span>22</span><span style="font-size:9px;opacity:.6;">七初十</span></div><div class="mini-cal-day" title="七月十一"><span>23</span><span style="font-size:9px;opacity:.6;">七十一</span></div><div class="mini-cal-day" title="七月十二"><span>24</span><span style="font-size:9px;opacity:.6;">七十二</span></div><div class="mini-cal-day" title="七月十三"><span>25</span><span style="font-size:9px;opacity:.6;">七十三</span></div><div class="mini-cal-day" title="七月十四"><span>26</span><span style="font-size:9px;opacity:.6;">七十四</span></div><div class="mini-cal-day" title="七月十五"><span>27</span><span style="font-size:9px;opacity:.6;">七十五</span></div><div class="mini-cal-day" title="七月十六"><span>28</span><span style="font-size:9px;opacity:.6;">七十六</span></div><div class="mini-cal-day" title="七月十七"><span>29</span><span style="font-size:9px;opacity:.6;">七十七</span></div><div class="mini-cal-day" title="七月十八"><span>30</span><span style="font-size:9px;opacity:.6;">七十八</span></div><div class="mini-cal-day" title="七月十九"><span>31</span><span style="font-size:9px;opacity:.6;">七十九</span></div><div class="mini-cal-day other-month">1</div><div class="mini-cal-day other-month">2</div><div class="mini-cal-day other-month">3</div><div class="mini-cal-day other-month">4</div><div class="mini-cal-day other-month">5</div></div></div><div style="margin-top:16px;padding:14px;background:var(--surface-2);border-radius:var(--radius-sm);font-size:14px;line-height:2;">
+          <div>📊 上次经期：2026-07-20 ~ 2026-07-24</div>
+          <div>🔄 平均周期：28 天 · 经期长度：5 天</div>
+          <div style="color:var(--accent);">⏰ 预计下次还有 15 天</div>
+        </div></div>
+          <div style="font-size:12px;color:var(--text-secondary);margin:12px 0 8px;display:flex;gap:16px;">
+            <span>🩷 月经期</span><span style="color:#c89bff">⬤ 预测经期</span><span style="color:var(--accent)">⬤ 今天</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:16px;font-weight:700;margin-bottom:16px;">记录自己</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--surface-2);">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="font-size:24px;">🩸</div>
+              <div>大姨妈来了</div>
+            </div>
+            <div style="display:flex;background:var(--surface-2);border-radius:8px;overflow:hidden;">
+              <button class="btn btn-ghost" id="periodYes" style="border-radius:0;" onclick="setPeriodToday(true)">是</button>
+              <button class="btn btn-primary" id="periodNo" style="border-radius:0;" onclick="setPeriodToday(false)">否</button>
+            </div>
+          </div>
+          <div style="padding-top:12px;">
+            <button class="btn btn-ghost" style="font-size:13px;" onclick="clearPeriods()">🗑 清空经期记录</button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:16px;font-weight:700;margin-bottom:16px;">💾 数据备份</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" style="font-size:13px;" onclick="exportData()">⬇ 导出备份</button>
+            <button class="btn btn-ghost" style="font-size:13px;" onclick="importData()">⬆ 导入备份</button>
+          </div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;line-height:1.6;">数据仅存于本机浏览器，清除缓存或换设备会丢失，建议定期导出备份。</p>
+        </div>
+      </section>
+
+      <!-- 摄影 -->
+      <section class="page" data-page="photo">
+        <div class="card placeholder-card">
+          <div class="big-icon">📷</div>
+          <h3>摄影集</h3>
+          <p>保存生活中的美好画面</p>
+          <button class="btn" style="margin-top:16px;">+ 添加照片</button>
+        </div>
+      </section>
+
+      <!-- 减脂 -->
+      <section class="page" data-page="diet">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">🍎</div><div><div class="stat-value" id="statDietIntake">770</div><div class="stat-label">今日摄入(kcal)</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🏃</div><div><div class="stat-value" id="statDietBurn">280</div><div class="stat-label">今日消耗(kcal)</div></div></div>
+          <div class="stat-card"><div class="stat-icon">⚖️</div><div><div class="stat-value" id="statDietNet">490</div><div class="stat-label">净摄入(kcal)</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🎯</div><div><div class="stat-value" id="statDietTarget">1800</div><div class="stat-label">每日目标(kcal)</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🍎 饮食记录</div>
+            <button class="btn" onclick="openDietModal(&#39;food&#39;)">+ 记饮食</button>
+          </div>
+          <div id="dietFoodList">
+          <div class="swipe-item">
+            <div class="swipe-delete" onclick="deleteDietLog(1)">🗑️ 删除</div>
+            <div class="swipe-content bill-list-item" onclick="editDietLog(1)">
+              <div class="bill-icon-wrap expense">🍎</div>
+              <div class="bill-info">
+                <div class="bill-title">早餐 — 燕麦牛奶</div>
+                <div class="bill-meta">饮食 · 2026-08-02</div>
+              </div>
+              <div class="bill-amount expense">+350 kcal</div>
+            </div>
+          </div>
+        
+          <div class="swipe-item">
+            <div class="swipe-delete" onclick="deleteDietLog(2)">🗑️ 删除</div>
+            <div class="swipe-content bill-list-item" onclick="editDietLog(2)">
+              <div class="bill-icon-wrap expense">🍎</div>
+              <div class="bill-info">
+                <div class="bill-title">午餐 — 鸡胸肉沙拉</div>
+                <div class="bill-meta">饮食 · 2026-08-02</div>
+              </div>
+              <div class="bill-amount expense">+420 kcal</div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏃 运动记录</div>
+            <button class="btn" onclick="openDietModal(&#39;exercise&#39;)">+ 记运动</button>
+          </div>
+          <div id="dietExerciseList">
+          <div class="swipe-item">
+            <div class="swipe-delete" onclick="deleteDietLog(3)">🗑️ 删除</div>
+            <div class="swipe-content bill-list-item" onclick="editDietLog(3)">
+              <div class="bill-icon-wrap income">🏃</div>
+              <div class="bill-info">
+                <div class="bill-title">跑步 30分钟</div>
+                <div class="bill-meta">运动 · 2026-08-02</div>
+              </div>
+              <div class="bill-amount income">-280 kcal</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- 日历 -->
+      <section class="page" data-page="calendar">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📅 日程日历</div>
+            <button class="btn btn-sm" onclick="openCalendarModal()">+ 添加日程</button>
+          </div>
+          <div id="miniCalendarCal">
+        <div class="mini-cal">
+          <div class="mini-cal-header">
+            <div class="mini-cal-title">2026年 8月</div>
+            <div class="mini-cal-nav">
+              <button onclick="miniCalPrev()">‹</button>
+              <button onclick="miniCalToday()">今</button>
+              <button onclick="miniCalNext()">›</button>
+            </div>
+          </div>
+          <div class="mini-cal-grid">
+            <div class="mini-cal-dow">日</div><div class="mini-cal-dow">一</div><div class="mini-cal-dow">二</div><div class="mini-cal-dow">三</div><div class="mini-cal-dow">四</div><div class="mini-cal-dow">五</div><div class="mini-cal-dow">六</div>
+      <div class="mini-cal-day other-month">26</div><div class="mini-cal-day other-month">27</div><div class="mini-cal-day other-month">28</div><div class="mini-cal-day other-month">29</div><div class="mini-cal-day other-month">30</div><div class="mini-cal-day other-month">31</div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-01&#39;)" title="六月十九"><span>1</span><span style="font-size:9px;opacity:.6;">六十九</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day today " onclick="showDayDetail(&#39;2026-08-02&#39;)" title="六月二十"><span>2</span><span style="font-size:9px;opacity:.6;">六二十</span><div class="mini-cal-dots"><span class="mini-cal-dot green"></span></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-03&#39;)" title="六月廿一"><span>3</span><span style="font-size:9px;opacity:.6;">六廿一</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-04&#39;)" title="六月廿二"><span>4</span><span style="font-size:9px;opacity:.6;">六廿二</span><div class="mini-cal-dots"><span class="mini-cal-dot red"></span></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-05&#39;)" title="六月廿三"><span>5</span><span style="font-size:9px;opacity:.6;">六廿三</span><div class="mini-cal-dots"><span class="mini-cal-dot green"></span></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-06&#39;)" title="六月廿四"><span>6</span><span style="font-size:9px;opacity:.6;">六廿四</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-07&#39;)" title="六月廿五"><span>7</span><span style="font-size:9px;opacity:.6;">六廿五</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-08&#39;)" title="六月廿六"><span>8</span><span style="font-size:9px;opacity:.6;">六廿六</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-09&#39;)" title="六月廿七"><span>9</span><span style="font-size:9px;opacity:.6;">六廿七</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-10&#39;)" title="六月廿八"><span>10</span><span style="font-size:9px;opacity:.6;">六廿八</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-11&#39;)" title="六月廿九"><span>11</span><span style="font-size:9px;opacity:.6;">六廿九</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-12&#39;)" title="六月三十"><span>12</span><span style="font-size:9px;opacity:.6;">六三十</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-13&#39;)" title="七月初一"><span>13</span><span style="font-size:9px;opacity:.6;">七初一</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-14&#39;)" title="七月初二"><span>14</span><span style="font-size:9px;opacity:.6;">七初二</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-15&#39;)" title="七月初三"><span>15</span><span style="font-size:9px;opacity:.6;">七初三</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-16&#39;)" title="七月初四"><span>16</span><span style="font-size:9px;opacity:.6;">七初四</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-17&#39;)" title="七月初五"><span>17</span><span style="font-size:9px;opacity:.6;">七初五</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-18&#39;)" title="七月初六"><span>18</span><span style="font-size:9px;opacity:.6;">七初六</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-19&#39;)" title="七月初七"><span>19</span><span style="font-size:9px;opacity:.6;">七初七</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-20&#39;)" title="七月初八"><span>20</span><span style="font-size:9px;opacity:.6;">七初八</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-21&#39;)" title="七月初九"><span>21</span><span style="font-size:9px;opacity:.6;">七初九</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-22&#39;)" title="七月初十"><span>22</span><span style="font-size:9px;opacity:.6;">七初十</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-23&#39;)" title="七月十一"><span>23</span><span style="font-size:9px;opacity:.6;">七十一</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-24&#39;)" title="七月十二"><span>24</span><span style="font-size:9px;opacity:.6;">七十二</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-25&#39;)" title="七月十三"><span>25</span><span style="font-size:9px;opacity:.6;">七十三</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-26&#39;)" title="七月十四"><span>26</span><span style="font-size:9px;opacity:.6;">七十四</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-27&#39;)" title="七月十五"><span>27</span><span style="font-size:9px;opacity:.6;">七十五</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-28&#39;)" title="七月十六"><span>28</span><span style="font-size:9px;opacity:.6;">七十六</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-29&#39;)" title="七月十七"><span>29</span><span style="font-size:9px;opacity:.6;">七十七</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-30&#39;)" title="七月十八"><span>30</span><span style="font-size:9px;opacity:.6;">七十八</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day  " onclick="showDayDetail(&#39;2026-08-31&#39;)" title="七月十九"><span>31</span><span style="font-size:9px;opacity:.6;">七十九</span><div class="mini-cal-dots"></div></div><div class="mini-cal-day other-month">1</div><div class="mini-cal-day other-month">2</div><div class="mini-cal-day other-month">3</div><div class="mini-cal-day other-month">4</div><div class="mini-cal-day other-month">5</div></div></div></div>
+          <div style="font-size:12px;color:var(--text-secondary);margin:12px 0 8px;display:flex;gap:16px;">
+            <span>🔴 纪念日</span><span>🟢 日程</span><span style="color:var(--accent)">⬤ 今天</span>
+          </div>
+        </div>
+        <div class="card">
+          <div id="dayDetailPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div>
+            <div style="font-size:18px;font-weight:700;">2026-08-02 📌 今天</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">农历 六月二十</div>
+          </div>
+        </div>
+      <div style="font-size:13px;color:var(--text-secondary);margin:14px 0 6px;">📅 日程</div>
+            <div class="swipe-item">
+              <div class="swipe-delete" onclick="deleteCalendar(1);showDayDetail(&#39;2026-08-02&#39;)">🗑️ 删除</div>
+              <div class="swipe-content bill-list-item" onclick="editCalendar(1)">
+                <div class="bill-icon-wrap save">📅</div>
+                <div class="bill-info">
+                  <div class="bill-title">体检</div>
+                  <div class="bill-meta">早上空腹，带身份证</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 风格 -->
+      <section class="page" data-page="style">
+        <div class="card placeholder-card">
+          <div class="big-icon">🎨</div>
+          <h3>风格设置</h3>
+          <p>个性化你的喵喵工作台</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script>
+    // ================= Data & State =================
+    const navItems = [
+      { key: 'desktop', icon: '🏠', label: '桌面' },
+      { key: 'recipe', icon: '🍳', label: '菜谱' },
+      { key: 'travel', icon: '✈️', label: '旅游' },
+      { key: 'purchase', icon: '🛒', label: '购入' },
+      { key: 'bill', icon: '💰', label: '记账' },
+      { key: 'memory', icon: '💝', label: '纪念' },
+      { key: 'period', icon: '🌸', label: '经期' },
+      { key: 'diet', icon: '🔥', label: '减脂' },
+      { key: 'calendar', icon: '📅', label: '日历' },
+    ];
+
+    const defaultData = {
+      todos: [],
+      memories: [
+        { id: 1, title: '爸爸生日', type: '生日', date: '2026-08-04', repeat: true, note: '' },
+        { id: 2, title: '我的生日', type: '生日', date: '2026-11-02', repeat: true, note: '' },
+        { id: 3, title: '妈妈生日', type: '生日', date: '2026-11-23', repeat: true, note: '' },
+        { id: 4, title: '姐姐生日', type: '生日', date: '2026-04-09', repeat: true, note: '' },
+        { id: 5, title: '和喵喵在一起', type: '恋爱纪念', date: '2026-10-01', repeat: true, note: '纪念日快乐' }
+      ],
+      calendars: [
+        { id: 1, title: '体检', date: '2026-08-02', note: '早上空腹，带身份证' },
+        { id: 2, title: '牙科复诊', date: '2026-08-05', note: '下午2点，带病历本' }
+      ],
+      recipes: [
+        { id: 1, name: '番茄炒蛋', category: '素菜', difficulty: 1, ingredients: '鸡蛋3个、番茄2个、葱姜蒜少许、盐、糖', doneCount: 0 },
+        { id: 2, name: '红烧排骨', category: '荤菜', difficulty: 3, ingredients: '排骨500g、生抽、老抽、冰糖、八角、桂皮、姜片、料酒', doneCount: 0 },
+        { id: 3, name: '蛋炒饭', category: '主食', difficulty: 2, ingredients: '隔夜米饭、鸡蛋2个、火腿丁、豌豆、玉米粒、葱花、盐', doneCount: 0 },
+      ],
+      travels: [
+        { id: 1, name: '青甘大环线', location: '西宁/兰州', status: 'want', rating: 3, season: '9-10', days: 7, budget: '4000-5000', spots: '青海湖/茶卡盐湖/察尔汗盐湖/翡翠湖/黑独山/敦煌莫高窟/敦煌鸣沙山/张掖七彩丹霞', food: '手抓羊肉/兰州牛肉面', tips: '防晒霜，太阳镜，草帽，面膜' }
+      ],
+      purchases: [
+        { id: 1, name: '旅行包，抽纸', category: 'other', date: '2026-08-01', done: false }
+      ],
+      bills: [
+        { id: 1, title: '工资', category: '工资', type: 'income', amount: 123, date: '2026-08-01', icon: '💵' },
+        { id: 2, title: '路费', category: '交通', type: 'expense', amount: 1000, date: '2026-08-01', icon: '💸' }
+      ],
+      dietTarget: 1800,
+      dietLogs: [
+        { id: 1, type: 'food', name: '早餐 — 燕麦牛奶', calories: 350, date: '2026-08-02' },
+        { id: 2, type: 'food', name: '午餐 — 鸡胸肉沙拉', calories: 420, date: '2026-08-02' },
+        { id: 3, type: 'exercise', name: '跑步 30分钟', calories: 280, date: '2026-08-02' }
+      ],
+      periodCycle: 28,
+      periodLength: 5,
+      periods: [
+        { start: '2026-07-20', end: '2026-07-24' }
+      ]
+    };
+
+    let data = loadData();
+    let currentPage = 'desktop';
+    let filters = { travel: 'all', purchase: 'all', bill: 'all', memory: 'all' };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem('miaomiao-workbench');
+        if (!raw) return JSON.parse(JSON.stringify(defaultData));
+        const d = JSON.parse(raw);
+        // 兼容旧数据：补全可能缺失的字段
+        if (!d.todos) d.todos = [];
+        if (!d.memories) d.memories = [];
+        if (!d.calendars) d.calendars = [];
+        if (!d.recipes) d.recipes = [];
+        if (!d.travels) d.travels = [];
+        if (!d.purchases) d.purchases = [];
+        if (!d.bills) d.bills = [];
+        if (!d.dietLogs) d.dietLogs = [];
+        if (!d.periods) d.periods = [];
+        if (!d.periodCycle) d.periodCycle = 28;
+        if (!d.periodLength) d.periodLength = 5;
+        if (d.dietTarget === undefined) d.dietTarget = 1800;
+        // 跨天处理：清空已完成的待办和所有自动待办，保留未完成的手动待办顺延到今天
+        const today = new Date().toISOString().slice(0, 10);
+        if (d.todoDate && d.todoDate !== today) {
+          d.todos = d.todos.filter(t => !t.done && !t.auto);
+          d.todoDate = today;
+        }
+        return d;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+    function saveData() {
+      data.todoDate = new Date().toISOString().slice(0, 10);
+      localStorage.setItem('miaomiao-workbench', JSON.stringify(data));
+    }
+
+    // ================= Navigation =================
+    function renderSidebar() {
+      const sb = document.getElementById('sidebar');
+      sb.innerHTML = navItems.map(item => `
+        <div class="nav-item ${item.key === currentPage ? 'active' : ''}" data-key="${item.key}" onclick="switchPage('${item.key}')">
+          <div class="icon">${item.icon}</div>
+          <div class="label">${item.label}</div>
+        </div>
+      `).join('');
+    }
+
+    function switchPage(key) {
+      currentPage = key;
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelector(`.page[data-page="${key}"]`).classList.add('active');
+      renderSidebar();
+      refreshPage(key);
+    }
+
+    function refreshPage(key) {
+      if (key === 'desktop') renderTodos();
+      if (key === 'recipe') renderRecipes();
+      if (key === 'travel') renderTravel();
+      if (key === 'purchase') renderPurchases();
+      if (key === 'bill') renderBills();
+      if (key === 'memory') renderMemories();
+      if (key === 'calendar') renderCalendar();
+      if (key === 'diet') renderDiet();
+      if (key === 'period') renderPeriod();
+    }
+
+    // ================= Desktop =================
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${h}:${m}`;
+      const days = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+      document.getElementById('dateLine').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 ${days[now.getDay()]}`;
+      const hour = now.getHours();
+      let greet = '晚上好';
+      if (hour < 6) greet = '夜深了';
+      else if (hour < 11) greet = '早上好';
+      else if (hour < 13) greet = '中午好';
+      else if (hour < 18) greet = '下午好';
+      document.getElementById('greeting').textContent = `${greet}，喵喵 ~`;
+    }
+
+    // ---- 天气编码映射 ----
+    const weatherMap = {
+      0: '☀️ 晴', 1: '🌤️ 多云', 2: '⛅ 局部多云', 3: '☁️ 阴',
+      45: '🌫️ 雾', 48: '🌫️ 冻雾',
+      51: '🌦️ 小毛毛雨', 53: '🌦️ 毛毛雨', 55: '🌧️ 大毛毛雨',
+      56: '🌧️ 冻毛毛雨', 57: '🌧️ 强冻毛毛雨',
+      61: '🌧️ 小雨', 63: '🌧️ 中雨', 65: '⛈️ 大雨',
+      66: '🌧️ 冻雨', 67: '🌧️ 强冻雨',
+      71: '🌨️ 小雪', 73: '🌨️ 中雪', 75: '❄️ 大雪',
+      77: '🌨️ 雪粒',
+      80: '🌧️ 小阵雨', 81: '🌧️ 阵雨', 82: '⛈️ 强阵雨',
+      85: '🌨️ 阵雪', 86: '❄️ 强阵雪',
+      95: '⛈️ 雷阵雨', 96: '⛈️ 雷阵雨伴冰雹', 99: '⛈️ 强雷阵雨伴冰雹'
+    };
+
+    let weatherTimer = null;
+    async function fetchWeather(lat, lon, placeName) {
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+          `&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m` +
+          `&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`;
+        const res = await fetch(url);
+        const j = await res.json();
+        const code = j.current.weather_code;
+        const desc = weatherMap[code] || '🌡️';
+        const t = Math.round(j.current.temperature_2m);
+        document.getElementById('weatherLine').innerHTML =
+          `📍 ${placeName} · ${desc} ${t}°C`;
+      } catch (e) {
+        document.getElementById('weatherLine').innerHTML = `📍 ${placeName} · 天气获取失败`;
+      }
+    }
+
+    async function initLocationAndWeather() {
+      const el = document.getElementById('weatherLine');
+      if (!navigator.geolocation) {
+        // 无定位能力，用 IP 兜底
+        ipFallback();
+        return;
+      }
+      el.innerHTML = '📍 正在获取定位…';
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          const { latitude, longitude } = pos.coords;
+          let placeName = '当前位置';
+          try {
+            const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=zh`);
+            const j = await r.json();
+            placeName = j.city || j.principalSubdivision || j.locality || '当前位置';
+            // 去掉"市"字结尾，更简洁
+            if (placeName.endsWith('市')) placeName = placeName.slice(0, -1);
+          } catch (e) {}
+          await fetchWeather(latitude, longitude, placeName);
+          // 每 10 分钟刷新一次天气
+          if (weatherTimer) clearInterval(weatherTimer);
+          weatherTimer = setInterval(() => fetchWeather(latitude, longitude, placeName), 10 * 60 * 1000);
+        },
+        err => {
+          // 用户拒绝或定位失败，用 IP 兜底
+          ipFallback();
+        },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 5 * 60 * 1000 }
+      );
+    }
+
+    async function ipFallback() {
+      const el = document.getElementById('weatherLine');
+      try {
+        el.innerHTML = '📍 正在通过 IP 定位…';
+        const r = await fetch('https://ipapi.co/json/');
+        const j = await r.json();
+        const placeName = j.city || j.region || '未知地区';
+        const lat = j.latitude, lon = j.longitude;
+        if (lat && lon) {
+          await fetchWeather(lat, lon, placeName);
+          if (weatherTimer) clearInterval(weatherTimer);
+          weatherTimer = setInterval(() => fetchWeather(lat, lon, placeName), 10 * 60 * 1000);
+        } else {
+          el.innerHTML = '📍 定位失败，请允许定位权限';
+        }
+      } catch (e) {
+        el.innerHTML = '📍 定位失败，请允许定位权限';
+      }
+    }
+    // ================= Todos =================
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      if (!data.todos.length) {
+        list.innerHTML = '<div class="empty">今天还没有待办，添加一个吧 ~</div>';
+        return;
+      }
+      const done = data.todos.filter(t => t.done).length;
+      const total = data.todos.length;
+      list.innerHTML = `
+        <div style="margin-bottom:12px;font-size:13px;color:var(--text-secondary);">
+          已完成 ${done} / ${total}
+          <span style="display:inline-block;width:120px;height:8px;background:var(--surface-2);border-radius:4px;margin-left:8px;vertical-align:middle;overflow:hidden;">
+            <span style="display:block;height:100%;width:${total?done/total*100:0}%;background:var(--accent);border-radius:4px;transition:width .3s;"></span>
+          </span>
+        </div>
+      ` + data.todos.map(t => `
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteTodo('${t.id}')">🗑️ 删除</div>
+          <div class="swipe-content purchase-item ${t.done ? 'done' : ''}">
+            <div class="purchase-check ${t.done ? 'checked' : ''}" onclick="event.stopPropagation();toggleTodo('${t.id}')">${t.done ? '✓' : ''}</div>
+            <div class="purchase-info">
+              <div class="purchase-title" style="${t.done ? 'text-decoration:line-through;' : ''}">${t.text}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      setupSwipe();
+    }
+    function toggleTodo(id) {
+      const t = data.todos.find(x => x.id === id);
+      if (t) { t.done = !t.done; saveData(); renderTodos(); }
+    }
+    function deleteTodo(id) {
+      data.todos = data.todos.filter(x => x.id !== id);
+      saveData(); renderTodos();
+    }
+    function openTodoModal() {
+      showModal('✅ 添加待办', `
+        <div class="form-group"><label class="form-label">待办内容</label><input class="form-input" id="todoText" placeholder="如：给喵喵梳毛" /></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+          <button class="btn btn-primary" onclick="saveTodo()">保存</button>
+        </div>
+      `);
+    }
+    function saveTodo() {
+      const text = document.getElementById('todoText').value.trim();
+      if (!text) return;
+      data.todos.push({ id: Date.now(), text, done: false, manual: true });
+      saveData(); closeModal(); renderTodos();
+    }
+
+    // ---- 从纪念日和日历自动生成当天待办 ----
+    function syncAutoTodos() {
+      const today = new Date().toISOString().slice(0, 10);
+      const todayMD = today.slice(5); // MM-DD
+      // 收集当天匹配的纪念日
+      const memoryTodos = (data.memories || []).filter(m => {
+        if (m.repeat) return m.date.slice(5) === todayMD;
+        return m.date === today;
+      }).map(m => ({ id: 'mem_' + m.id, text: '💝 ' + m.title + (m.note ? ' — ' + m.note : ''), done: false, auto: true }));
+      // 收集当天匹配的日程
+      const calTodos = (data.calendars || []).filter(c => c.date === today)
+        .map(c => ({ id: 'cal_' + c.id, text: '📅 ' + c.title + (c.note ? ' — ' + c.note : ''), done: false, auto: true }));
+      // 合并：保留手动添加的和已完成状态
+      const manualTodos = (data.todos || []).filter(t => t.manual);
+      // 保留自动待办的完成状态（如果已存在）
+      const existingStatus = {};
+      (data.todos || []).forEach(t => { if (t.auto) existingStatus[t.id] = t.done; });
+      memoryTodos.forEach(t => { if (t.id in existingStatus) t.done = existingStatus[t.id]; });
+      calTodos.forEach(t => { if (t.id in existingStatus) t.done = existingStatus[t.id]; });
+      data.todos = [...memoryTodos, ...calTodos, ...manualTodos];
+      saveData();
+    }
+
+    // ================= Mini Calendar =================
+    let miniCalMonth = new Date();
+    miniCalMonth.setDate(1);
+    let selectedDay = null;
+
+    function renderMiniCalendar(containerId, type) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const year = miniCalMonth.getFullYear();
+      const month = miniCalMonth.getMonth();
+      const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+      const dows = ['日','一','二','三','四','五','六'];
+      const today = new Date().toISOString().slice(0,10);
+      const todayMD = today.slice(5);
+
+      // 收集本月有事件的日期
+      const redDays = {}; // 纪念日
+      const greenDays = {}; // 日程
+      (data.memories || []).forEach(m => {
+        const md = m.date.slice(5);
+        if (m.repeat) {
+          // 每年重复：按 MM-DD 匹配
+          if (md.slice(0,2) == String(month+1).padStart(2,'0')) {
+            const day = parseInt(md.slice(3,5));
+            redDays[day] = true;
+          }
+        } else {
+          const [y, mo, d] = m.date.split('-').map(Number);
+          if (y === year && mo === month+1) redDays[d] = true;
+        }
+      });
+      (data.calendars || []).forEach(c => {
+        const [y, mo, d] = c.date.split('-').map(Number);
+        if (y === year && mo === month+1) greenDays[d] = true;
+      });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month+1, 0).getDate();
+      const prevDays = new Date(year, month, 0).getDate();
+
+      let html = `
+        <div class="mini-cal">
+          <div class="mini-cal-header">
+            <div class="mini-cal-title">${year}年 ${monthNames[month]}</div>
+            <div class="mini-cal-nav">
+              <button onclick="miniCalPrev()">‹</button>
+              <button onclick="miniCalToday()">今</button>
+              <button onclick="miniCalNext()">›</button>
+            </div>
+          </div>
+          <div class="mini-cal-grid">
+            ${dows.map(d => `<div class="mini-cal-dow">${d}</div>`).join('')}
+      `;
+      // 上月填充
+      for (let i = firstDay - 1; i >= 0; i--) {
+        html += `<div class="mini-cal-day other-month">${prevDays - i}</div>`;
+      }
+      // 本月
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const isToday = dateStr === today;
+        const isRed = redDays[d];
+        const isGreen = greenDays[d];
+        const lunar = solarToLunar(dateStr);
+        const lunarShort = lunar.length <= 3 ? lunar : lunar.replace('月','').slice(0,4);
+        let dots = '';
+        if (isRed || isGreen) {
+          dots = '<div class="mini-cal-dots">';
+          if (isRed) dots += '<span class="mini-cal-dot red"></span>';
+          if (isGreen) dots += '<span class="mini-cal-dot green"></span>';
+          dots += '</div>';
+        } else {
+          dots = '<div class="mini-cal-dots"></div>';
+        }
+        const clickAction = type === 'memory'
+          ? `openMemoryModal(null, '${dateStr}')`
+          : `showDayDetail('${dateStr}')`;
+        html += `<div class="mini-cal-day ${isToday ? 'today' : ''} ${type === 'calendar' && selectedDay === dateStr ? 'selected' : ''}" onclick="${clickAction}" title="${lunar}"><span>${d}</span><span style="font-size:9px;opacity:.6;">${lunarShort}</span>${dots}</div>`;
+      }
+      // 下月填充
+      const totalCells = firstDay + daysInMonth;
+      const remaining = (7 - totalCells % 7) % 7;
+      for (let i = 1; i <= remaining; i++) {
+        html += `<div class="mini-cal-day other-month">${i}</div>`;
+      }
+      html += `</div></div>`;
+      container.innerHTML = html;
+    }
+    function miniCalPrev() { miniCalMonth.setMonth(miniCalMonth.getMonth()-1); renderMiniCalendar('miniCalendarMemory'); renderMiniCalendar('miniCalendarCal'); }
+    function miniCalNext() { miniCalMonth.setMonth(miniCalMonth.getMonth()+1); renderMiniCalendar('miniCalendarMemory'); renderMiniCalendar('miniCalendarCal'); }
+    function miniCalToday() { miniCalMonth = new Date(); miniCalMonth.setDate(1); renderMiniCalendar('miniCalendarMemory'); renderMiniCalendar('miniCalendarCal'); }
+
+    function showDayDetail(dateStr) {
+      selectedDay = dateStr;
+      renderMiniCalendar('miniCalendarCal');
+      const panel = document.getElementById('dayDetailPanel');
+      if (!panel) return;
+      const lunar = solarToLunar(dateStr);
+      const todayStr = new Date().toISOString().slice(0,10);
+      const isToday = dateStr === todayStr;
+
+      // 查找当天的纪念日
+      const dayMemories = (data.memories || []).filter(m => {
+        if (m.repeat) return m.date.slice(5) === dateStr.slice(5);
+        return m.date === dateStr;
+      });
+      // 查找当天的日程
+      const dayCals = (data.calendars || []).filter(c => c.date === dateStr);
+
+      let html = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div>
+            <div style="font-size:18px;font-weight:700;">${dateStr} ${isToday ? '📌 今天' : ''}</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">农历 ${lunar}</div>
+          </div>
+        </div>
+      `;
+      if (!dayMemories.length && !dayCals.length) {
+        html += '<div class="empty">这一天暂无日程和纪念日</div>';
+      } else {
+        if (dayMemories.length) {
+          html += '<div style="font-size:13px;color:var(--text-secondary);margin:10px 0 6px;">💝 纪念日</div>';
+          const typeIcons = { '生日':'🎂','结婚纪念':'💍','恋爱纪念':'❤️','相识纪念':'🌸','忌日':'🕯️','入职纪念':'💼','搬家纪念':'🏠','其他':'💝' };
+          html += dayMemories.map(m => `
+            <div class="swipe-item">
+              <div class="swipe-delete" onclick="deleteMemory(${m.id});showDayDetail('${dateStr}')">🗑️ 删除</div>
+              <div class="swipe-content bill-list-item" onclick="editMemory(${m.id})">
+                <div class="bill-icon-wrap expense">${typeIcons[m.type||'其他']||'💝'}</div>
+                <div class="bill-info">
+                  <div class="bill-title">${m.title}</div>
+                  <div class="bill-meta"><span class="bill-type-tag expense">${m.type||'纪念'}</span>${m.note || ''} ${m.repeat ? '· 每年重复' : ''}</div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+        if (dayCals.length) {
+          html += '<div style="font-size:13px;color:var(--text-secondary);margin:14px 0 6px;">📅 日程</div>';
+          html += dayCals.map(c => `
+            <div class="swipe-item">
+              <div class="swipe-delete" onclick="deleteCalendar(${c.id});showDayDetail('${dateStr}')">🗑️ 删除</div>
+              <div class="swipe-content bill-list-item" onclick="editCalendar(${c.id})">
+                <div class="bill-icon-wrap save">📅</div>
+                <div class="bill-info">
+                  <div class="bill-title">${c.title}</div>
+                  <div class="bill-meta">${c.note || '暂无备注'}</div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+      panel.innerHTML = html;
+      setupSwipe();
+    }
+
+    // ================= Memories =================
+    function renderMemories() {
+      const list = document.getElementById('memoryList');
+      const today = new Date().toISOString().slice(0, 10);
+      const todayMD = today.slice(5);
+      const currentYear = new Date().getFullYear();
+
+      // 统计
+      let weekCount = 0, monthCount = 0, pastCount = 0;
+      data.memories.forEach(m => {
+        const dl = daysUntil(m.date, m.repeat);
+        if (dl >= 0 && dl <= 7) weekCount++;
+        const md = m.repeat ? m.date.slice(5) : m.date.slice(5);
+        if (md.slice(0,2) === today.slice(5,7) && dl !== -1) monthCount++;
+        if (dl === -1) pastCount++;
+      });
+      document.getElementById('statMemoryTotal').textContent = data.memories.length;
+      document.getElementById('statMemoryWeek').textContent = weekCount;
+      document.getElementById('statMemoryMonth').textContent = monthCount;
+      document.getElementById('statMemoryPast').textContent = pastCount;
+
+      if (!data.memories || !data.memories.length) {
+        list.innerHTML = '<div class="empty">暂无纪念日</div>'; return;
+      }
+
+      // 按剩余天数排序：今天的在前，未到的按升序，已过的最后
+      const sorted = [...data.memories].sort((a, b) => {
+        const da = daysUntil(a.date, a.repeat);
+        const db = daysUntil(b.date, b.repeat);
+        // 今天的排最前
+        if (da === 0 && db !== 0) return -1;
+        if (db === 0 && da !== 0) return 1;
+        // 已过的排最后
+        if (da === -1 && db !== -1) return 1;
+        if (db === -1 && da !== -1) return -1;
+        // 其余按天数升序
+        return da - db;
+      });
+
+      // 按筛选条件过滤
+      const filtered = sorted.filter(m => {
+        const dl = daysUntil(m.date, m.repeat);
+        const md = m.repeat ? m.date.slice(5) : m.date.slice(5);
+        const dThisYear = m.repeat ? `${currentYear}-${m.date.slice(5)}` : m.date;
+        const isPast = m.repeat ? dl === -1 : dThisYear < today;
+        if (filters.memory === 'all') return true;
+        if (filters.memory === 'week') return dl >= 0 && dl <= 7;
+        if (filters.memory === 'month') return md.slice(0,2) === today.slice(5,7) && dl !== -1;
+        if (filters.memory === 'past') return isPast;
+        return true;
+      });
+
+      const filterLabels = { all: '全部', week: '7天内到来', month: '本月到来', past: '今年已过' };
+      if (filters.memory !== 'all' && !filtered.length) {
+        list.innerHTML = `<div class="empty">「${filterLabels[filters.memory]}」暂无数据</div>`; return;
+      }
+
+      list.innerHTML = filtered.map(m => {
+        const isToday = m.repeat ? m.date.slice(5) === todayMD : m.date === today;
+        const daysLeft = daysUntil(m.date, m.repeat);
+        const dateLabel = m.repeat ? `${parseInt(m.date.slice(5,7))}月${parseInt(m.date.slice(8,10))}日 农历${solarToLunar(m.date).replace(/^.+?月/, '')}` : `${m.date} ${solarToLunar(m.date)}`;
+        const subtitleParts = [];
+        if (m.note) subtitleParts.push(m.note);
+        if (m.repeat) subtitleParts.push('每年重复');
+        const subtitle = subtitleParts.length ? ` · ${subtitleParts.join(' · ')}` : '';
+        const typeIcons = { '生日':'🎂','结婚纪念':'💍','恋爱纪念':'❤️','相识纪念':'🌸','忌日':'🕯️','入职纪念':'💼','搬家纪念':'🏠','其他':'💝' };
+        const icon = typeIcons[m.type || '生日'] || '💝';
+        const typeLabel = m.type || '纪念';
+        return `
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteMemory(${m.id})">🗑️ 删除</div>
+          <div class="swipe-content memory-row ${isToday ? 'today' : ''}" onclick="editMemory(${m.id})">
+            <div class="memory-icon">${icon}</div>
+            <div class="memory-body">
+              <div class="memory-title">${m.title}</div>
+              <div class="memory-meta">${typeLabel} · ${dateLabel}${subtitle}</div>
+            </div>
+            <div class="memory-days">
+              ${daysLeft === -1
+                ? `<div class="memory-days-num" style="color:var(--text-secondary);font-size:16px;">已过</div><div class="memory-days-label">今年</div>`
+                : daysLeft === 0
+                  ? `<div class="memory-days-num" style="color:var(--accent);">🎉</div><div class="memory-days-label">就是今天</div>`
+                  : `<div class="memory-days-num">${daysLeft}</div><div class="memory-days-label">天后到来</div>`}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      setupSwipe();
+    }
+    function showMemoryDetail(id) {
+      const el = document.getElementById('memoryActions_' + id);
+      if (!el) return;
+      const all = document.querySelectorAll('[id^="memoryActions_"]');
+      all.forEach(a => { if (a !== el) a.style.display = 'none'; });
+      el.style.display = el.style.display === 'none' ? 'flex' : 'none';
+    }
+    function setMemoryFilter(key) {
+      // 再次点击同一卡片 → 取消筛选，回到全部
+      if (filters.memory === key) key = 'all';
+      filters.memory = key;
+      // 高亮选中的卡片
+      const cards = document.querySelectorAll('.page[data-page="memory"] .stat-card');
+      const keys = ['all','week','month','past'];
+      cards.forEach((c, i) => {
+        c.style.borderColor = keys[i] === key ? 'var(--accent)' : '';
+        c.style.background = keys[i] === key ? 'var(--surface-2)' : '';
+      });
+      renderMemories();
+    }
+
+    // ---- 农历转换 ----
+    const lunarInfo = [
+      0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+      0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+      0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+      0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+      0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+      0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+      0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+      0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+      0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+      0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+      0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+      0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+      0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+      0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+      0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0
+    ];
+    const lunarMonths = ['正','二','三','四','五','六','七','八','九','十','冬','腊'];
+    const lunarDays1 = ['初','十','廿','三十'];
+    const lunarDays2 = ['','一','二','三','四','五','六','七','八','九','十'];
+    function lYearDays(y) {
+      let sum = 348;
+      for (let i = 0x8000; i > 0x8; i >>= 1) sum += (lunarInfo[y-1900] & i) ? 1 : 0;
+      return sum + leapDays(y);
+    }
+    function leapMonth(y) { return lunarInfo[y-1900] & 0xf; }
+    function leapDays(y) { return leapMonth(y) ? ((lunarInfo[y-1900] & 0x10000) ? 30 : 29) : 0; }
+    function monthDays(y, m) { return (lunarInfo[y-1900] & (0x10000 >> m)) ? 30 : 29; }
+    function solarToLunar(dateStr) {
+      const date = new Date(parseInt(dateStr.slice(0,4)), parseInt(dateStr.slice(5,7))-1, parseInt(dateStr.slice(8,10)));
+      let offset = Math.floor((date - new Date(1900,0,31)) / 86400000);
+      let y, temp = 0;
+      for (y = 1900; y < 2100 && offset > 0; y++) { temp = lYearDays(y); offset -= temp; }
+      if (offset < 0) { offset += temp; y--; }
+      const isLeap = leapMonth(y);
+      let m, isLeapMonth = false;
+      for (m = 1; m < 13 && offset > 0; m++) {
+        if (isLeap && m === isLeap + 1 && !isLeapMonth) { m--; isLeapMonth = true; temp = leapDays(y); }
+        else { temp = monthDays(y, m); }
+        if (isLeapMonth && m === isLeap + 1) isLeapMonth = false;
+        offset -= temp;
+      }
+      if (offset === 0 && isLeap && m === isLeap + 1) {
+        if (isLeapMonth) { isLeapMonth = false; }
+        else { isLeapMonth = true; m--; }
+      }
+      if (offset < 0) { offset += temp; m--; }
+      const d = offset + 1;
+      const dayStr = d === 10 ? '初十' : d === 20 ? '二十' : d === 30 ? '三十' : lunarDays1[Math.floor((d-1)/10)] + lunarDays2[d%10 || 10];
+      const monthStr = (isLeapMonth ? '闰' : '') + lunarMonths[m-1] + '月';
+      return monthStr + dayStr;
+    }
+
+    // ---- 自定义日期选择器 ----
+    let dpState = { y: 0, m: 0, targetId: null };
+    function openDatePicker(inputId, presetDate) {
+      const input = document.getElementById(inputId);
+      const initDate = presetDate || input.value || new Date().toISOString().slice(0,10);
+      const [y, m] = initDate.split('-').map(Number);
+      dpState = { y, m: m-1, targetId: inputId };
+      input.style.display = 'none';
+      const wrap = input.parentElement;
+      let display = wrap.querySelector('.date-picker-display');
+      let popup = wrap.querySelector('.date-picker-popup');
+      if (!display) {
+        display = document.createElement('div');
+        display.className = 'date-picker-display';
+        display.onclick = (e) => { e.stopPropagation(); popup.style.display = popup.style.display === 'none' ? 'block' : 'none'; };
+        wrap.insertBefore(display, input);
+      }
+      if (!popup) {
+        popup = document.createElement('div');
+        popup.className = 'date-picker-popup';
+        wrap.appendChild(popup);
+        popup.addEventListener('click', (e) => { e.stopPropagation(); });
+      }
+      popup.style.display = 'block';
+      popup.dataset.target = inputId;
+      renderDatePicker(popup);
+      updateDateDisplay(display, input.value);
+    }
+    function updateDateDisplay(display, dateStr) {
+      if (!dateStr) { display.innerHTML = '<span style="color:var(--text-secondary)">请选择日期</span> 📅'; return; }
+      const lunar = solarToLunar(dateStr);
+      display.innerHTML = `<span>${dateStr} <span class="dp-lunar" style="font-size:12px;">${lunar}</span></span> <span>📅</span>`;
+    }
+    function renderDatePicker(popup) {
+      const { y, m, targetId } = dpState;
+      const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+      const dows = ['日','一','二','三','四','五','六'];
+      const today = new Date().toISOString().slice(0,10);
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m+1, 0).getDate();
+      const input = document.getElementById(targetId);
+      const selected = input.value;
+      let html = `
+        <div class="mini-cal-header">
+          <div class="mini-cal-title">${y}年 ${monthNames[m]}</div>
+          <div class="mini-cal-nav">
+            <button onclick="dpPrev()">‹</button>
+            <button onclick="dpToday()">今</button>
+            <button onclick="dpNext()">›</button>
+          </div>
+        </div>
+        <div class="mini-cal-grid">
+          ${dows.map(d => `<div class="mini-cal-dow">${d}</div>`).join('')}
+      `;
+      for (let i = 0; i < firstDay; i++) html += `<div class="mini-cal-day other-month"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const lunar = solarToLunar(ds);
+        const lunarShort = lunar.length <= 3 ? lunar : lunar.replace('月','').slice(0,4);
+        const isToday = ds === today;
+        const isSelected = ds === selected;
+        html += `<div class="mini-cal-day ${isToday ? 'today' : ''}" ${isSelected && !isToday ? 'style="background:#ff9ec4;color:#fff;"' : ''} onclick="dpSelect('${ds}')" title="${lunar}">
+          <span>${d}</span><span style="font-size:9px;opacity:.6;">${lunarShort}</span>
+        </div>`;
+      }
+      html += `</div>`;
+      popup.innerHTML = html;
+    }
+    function dpPrev() { dpState.m--; if (dpState.m < 0) { dpState.m = 11; dpState.y--; } renderDatePicker(document.querySelector('.date-picker-popup')); }
+    function dpNext() { dpState.m++; if (dpState.m > 11) { dpState.m = 0; dpState.y++; } renderDatePicker(document.querySelector('.date-picker-popup')); }
+    function dpToday() { const n = new Date(); dpState.y = n.getFullYear(); dpState.m = n.getMonth(); renderDatePicker(document.querySelector('.date-picker-popup')); }
+    function dpSelect(ds) {
+      const input = document.getElementById(dpState.targetId);
+      input.value = ds;
+      const wrap = input.parentElement;
+      const display = wrap.querySelector('.date-picker-display');
+      const popup = wrap.querySelector('.date-picker-popup');
+      updateDateDisplay(display, ds);
+      if (popup) popup.style.display = 'none';
+    }
+
+    function daysUntil(dateStr, repeat) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (repeat) {
+        // 每年重复：只看当年的月日，今年已过则返回 -1
+        const d = new Date(now.getFullYear(), parseInt(dateStr.slice(5,7))-1, parseInt(dateStr.slice(8,10)));
+        const diff = Math.round((d - today) / 86400000);
+        return diff < 0 ? -1 : diff;
+      }
+      const d = new Date(parseInt(dateStr.slice(0,4)), parseInt(dateStr.slice(5,7))-1, parseInt(dateStr.slice(8,10)));
+      return Math.max(0, Math.round((d - today) / 86400000));
+    }
+    function deleteMemory(id) { data.memories = data.memories.filter(x => x.id !== id); saveData(); syncAutoTodos(); renderMemories(); }
+    function editMemory(id) { openMemoryModal(data.memories.find(x => x.id === id)); }
+    function openMemoryModal(m = null, presetDate = '') {
+      const isEdit = !!m;
+      const initDate = m?.date || presetDate;
+      const memTypes = ['生日','结婚纪念','恋爱纪念','相识纪念','忌日','入职纪念','搬家纪念','其他'];
+      const curType = m?.type || '生日';
+      showModal(`💝 ${isEdit ? '修改' : '添加'}纪念日`, `
+        <div class="form-group"><label class="form-label">标题</label><input class="form-input" id="mTitle" value="${m?.title || ''}" /></div>
+        <div class="form-group"><label class="form-label">纪念类型</label>
+          <select class="form-select" id="mType">
+            ${memTypes.map(t => `<option value="${t}" ${curType === t ? 'selected' : ''}>${t}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">日期</label>
+          <div class="date-picker-wrap">
+            <input class="form-input" type="hidden" id="mDate" value="${initDate}" />
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">每年重复</label>
+          <select class="form-select" id="mRepeat">
+            <option value="true" ${m?.repeat ? 'selected' : ''}>是</option>
+            <option value="false" ${!m?.repeat ? 'selected' : ''}>否</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">备注</label><input class="form-input" id="mNote" value="${m?.note || ''}" /></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+          ${isEdit ? `<button class="btn btn-danger" onclick="deleteMemory(${m.id});closeModal()">删除</button>` : ''}
+          <button class="btn btn-primary" onclick="saveMemory(${m?.id || 'null'})">保存</button>
+        </div>
+      `);
+      openDatePicker('mDate', initDate);
+    }
+    function saveMemory(id) {
+      const title = document.getElementById('mTitle').value.trim();
+      const type = document.getElementById('mType').value;
+      const date = document.getElementById('mDate').value;
+      const repeat = document.getElementById('mRepeat').value === 'true';
+      const note = document.getElementById('mNote').value.trim();
+      if (!title || !date) return;
+      if (!data.memories) data.memories = [];
+      if (id) { const m = data.memories.find(x => x.id === id); if (m) Object.assign(m, { title, type, date, repeat, note }); }
+      else { data.memories.push({ id: Date.now(), title, type, date, repeat, note }); }
+      saveData(); closeModal(); syncAutoTodos(); renderMemories();
+    }
+
+    // ================= Calendar =================
+    function renderCalendar() {
+      renderMiniCalendar('miniCalendarCal', 'calendar');
+      // 默认显示当天详情
+      if (!selectedDay) selectedDay = new Date().toISOString().slice(0, 10);
+      showDayDetail(selectedDay);
+    }
+    function deleteCalendar(id) { data.calendars = data.calendars.filter(x => x.id !== id); saveData(); syncAutoTodos(); renderCalendar(); }
+    function editCalendar(id) { openCalendarModal(data.calendars.find(x => x.id === id)); }
+    function openCalendarModal(c = null, presetDate = '') {
+      const isEdit = !!c;
+      const initDate = c?.date || presetDate;
+      showModal(`📅 ${isEdit ? '修改' : '添加'}日程`, `
+        <div class="form-group"><label class="form-label">标题</label><input class="form-input" id="cTitle" value="${c?.title || ''}" /></div>
+        <div class="form-group"><label class="form-label">日期</label>
+          <div class="date-picker-wrap">
+            <input class="form-input" type="hidden" id="cDate" value="${initDate}" />
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">备注</label><input class="form-input" id="cNote" value="${c?.note || ''}" /></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+          <button class="btn btn-primary" onclick="saveCalendar(${c?.id || 'null'})">保存</button>
+        </div>
+      `);
+      openDatePicker('cDate', initDate);
+    }
+    function saveCalendar(id) {
+      const title = document.getElementById('cTitle').value.trim();
+      const date = document.getElementById('cDate').value;
+      const note = document.getElementById('cNote').value.trim();
+      if (!title || !date) return;
+      if (!data.calendars) data.calendars = [];
+      if (id) { const c = data.calendars.find(x => x.id === id); if (c) Object.assign(c, { title, date, note }); }
+      else { data.calendars.push({ id: Date.now(), title, date, note }); }
+      saveData(); closeModal(); syncAutoTodos(); renderCalendar();
+    }
+
+    // ================= Recipes =================
+    function renderStars(n) {
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+    function renderRecipes() {
+      const list = document.getElementById('recipeList');
+      if (!data.recipes.length) { list.innerHTML = '<div class="empty">暂无菜谱，快添加一道吧</div>'; return; }
+      list.innerHTML = data.recipes.map(r => `
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteRecipe(${r.id})">🗑️ 删除</div>
+          <div class="swipe-content card recipe-card" onclick="editRecipe(${r.id})" data-id="${r.id}">
+            <div class="recipe-title">${r.name}</div>
+            <div class="recipe-meta">${r.category}</div>
+            <div class="recipe-meta">难度 <span class="stars">${renderStars(r.difficulty)}</span></div>
+            <div class="recipe-meta">${r.doneCount > 0 ? `已做过 ${r.doneCount} 次` : '还没有做过记录'}</div>
+            <div class="ingredients">🥬 ${r.ingredients}</div>
+            <div class="recipe-actions">
+              <button class="btn btn-sm" onclick="event.stopPropagation();cookRecipe(${r.id})">🍳 今天做了</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      setupSwipe();
+    }
+    function setupSwipe() {
+      document.querySelectorAll('.swipe-content').forEach(el => {
+        let startX = 0, currentX = 0, dragging = false;
+        el.addEventListener('touchstart', e => {
+          startX = e.touches[0].clientX;
+          dragging = true;
+          el.style.transition = 'none';
+        });
+        el.addEventListener('touchmove', e => {
+          if (!dragging) return;
+          currentX = e.touches[0].clientX - startX;
+          if (currentX < 0 && currentX > -100) {
+            el.style.transform = `translateX(${currentX}px)`;
+          }
+        });
+        el.addEventListener('touchend', () => {
+          if (!dragging) return;
+          dragging = false;
+          el.style.transition = 'transform .25s ease';
+          if (currentX < -40) {
+            el.classList.add('swiped');
+            el.style.transform = '';
+          } else {
+            el.classList.remove('swiped');
+            el.style.transform = '';
+          }
+          currentX = 0;
+        });
+        // 鼠标支持（PC端调试）
+        let mouseStart = 0, mouseDrag = false;
+        el.addEventListener('mousedown', e => {
+          if (e.target.tagName === 'BUTTON') return;
+          mouseStart = e.clientX; mouseDrag = true;
+          el.style.transition = 'none';
+        });
+        el.addEventListener('mousemove', e => {
+          if (!mouseDrag) return;
+          const dx = e.clientX - mouseStart;
+          if (dx < 0 && dx > -100) el.style.transform = `translateX(${dx}px)`;
+        });
+        el.addEventListener('mouseup', () => {
+          if (!mouseDrag) return;
+          mouseDrag = false;
+          el.style.transition = 'transform .25s ease';
+          const dx = parseFloat(el.style.transform.replace(/[^\d.-]/g,'')) || 0;
+          if (dx < -40) { el.classList.add('swiped'); el.style.transform = ''; }
+          else { el.classList.remove('swiped'); el.style.transform = ''; }
+        });
+        el.addEventListener('mouseleave', () => {
+          if (mouseDrag) { mouseDrag = false; el.style.transition = 'transform .25s ease'; el.style.transform = ''; }
+        });
+      });
+      // 点击已滑开的项则收回
+      document.querySelectorAll('.swipe-content.swiped').forEach(el => {
+        el.addEventListener('click', e => {
+          if (el.classList.contains('swiped')) { e.stopPropagation(); el.classList.remove('swiped'); }
+        });
+      });
+    }
+    function cookRecipe(id) {
+      const r = data.recipes.find(x => x.id === id);
+      if (r) { r.doneCount = (r.doneCount || 0) + 1; saveData(); renderRecipes(); }
+    }
+    function deleteRecipe(id) { data.recipes = data.recipes.filter(x => x.id !== id); saveData(); renderRecipes(); }
+    function openRecipeModal(recipe = null) {
+      const isEdit = !!recipe;
+      showModal(`🍳 ${isEdit ? '修改' : '添加'}菜品`, `
+        <div class="form-group"><label class="form-label">菜品名称</label><input class="form-input" id="rName" value="${recipe?.name || ''}" /></div>
+        <div class="form-group"><label class="form-label">分类</label><input class="form-input" id="rCategory" value="${recipe?.category || ''}" placeholder="如：素菜、荤菜、主食" /></div>
+        <div class="form-group"><label class="form-label">难度（1-5）</label><input class="form-input" type="number" min="1" max="5" id="rDifficulty" value="${recipe?.difficulty || 1}" /></div>
+        <div class="form-group"><label class="form-label">食材</label><textarea class="form-textarea" id="rIngredients">${recipe?.ingredients || ''}</textarea></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+          ${isEdit ? `<button class="btn btn-danger" onclick="deleteRecipe(${recipe.id});closeModal()">删除</button>` : ''}
+          <button class="btn btn-primary" onclick="saveRecipe(${recipe?.id || 'null'})">保存</button>
+        </div>
+      `);
+    }
+    function editRecipe(id) { openRecipeModal(data.recipes.find(x => x.id === id)); }
+    function saveRecipe(id) {
+      const name = document.getElementById('rName').value.trim();
+      const category = document.getElementById('rCategory').value.trim();
+      const difficulty = Math.min(5, Math.max(1, parseInt(document.getElementById('rDifficulty').value) || 1));
+      const ingredients = document.getElementById('rIngredients').value.trim();
+      if (!name) return;
+      if (id) {
+        const r = data.recipes.find(x => x.id === id);
+        Object.assign(r, { name, category, difficulty, ingredients });
+      } else {
+        data.recipes.push({ id: Date.now(), name, category, difficulty, ingredients, doneCount: 0 });
+      }
+      saveData(); closeModal(); renderRecipes();
+    }
+
+    // ================= Travel =================
+    function renderTravel() {
+      const all = data.travels;
+      document.getElementById('statTotal').textContent = all.length;
+      document.getElementById('statWant').textContent = all.filter(x => x.status === 'want').length;
+      document.getElementById('statVisited').textContent = all.filter(x => x.status === 'visited').length;
+      const regions = new Set(all.map(x => x.location.split('/')[0])).size;
+      document.getElementById('statRegions').textContent = regions;
+
+      const filtered = filters.travel === 'all' ? all : all.filter(x => x.status === filters.travel);
+      const list = document.getElementById('travelList');
+      if (!filtered.length) { list.innerHTML = '<div class="empty">暂无目的地</div>'; return; }
+      list.innerHTML = filtered.map(t => `
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteTravel(${t.id})">🗑️ 删除</div>
+          <div class="swipe-content card destination-card" onclick="editTravel(${t.id})">
+            <div class="dest-header">
+              <div>
+                <div class="dest-title">${t.name}</div>
+                <div class="dest-location">📍 ${t.location}</div>
+              </div>
+              <div class="stars">${renderStars(t.rating)}</div>
+            </div>
+            <div class="dest-info">
+              <div class="dest-info-item">🗓️ 最佳季节 <b>${t.season}</b></div>
+              <div class="dest-info-item">📅 推荐天数 <b>${t.days}</b></div>
+              <div class="dest-info-item">💰 预算 <b>${t.budget}</b></div>
+            </div>
+            <div class="dest-section"><div class="dest-section-title">🎯 必玩景点</div><div class="dest-section-text">${t.spots}</div></div>
+            <div class="dest-section"><div class="dest-section-title">🍜 美食推荐</div><div class="dest-section-text">${t.food}</div></div>
+            <div class="dest-section"><div class="dest-section-title">💡 实用贴士</div><div class="dest-section-text">${t.tips}</div></div>
+            <div class="recipe-actions" style="margin-top:14px;">
+              ${t.status !== 'visited' ? `<button class="btn btn-sm" onclick="event.stopPropagation();markVisited(${t.id})">✅ 标记为已去过</button>` : '<span style="font-size:13px;color:var(--green);">✅ 已去过</span>'}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      setupSwipe();
+    }
+    function markVisited(id) { const t = data.travels.find(x => x.id === id); if (t) { t.status = 'visited'; saveData(); renderTravel(); } }
+    function deleteTravel(id) { data.travels = data.travels.filter(x => x.id !== id); saveData(); renderTravel(); }
+    function editTravel(id) { openTravelModal(data.travels.find(x => x.id === id)); }
+    function openTravelModal(travel = null) {
+      const isEdit = !!travel;
+      showModal(`🗺️ ${isEdit ? '修改' : '添加'}目的地`, `
+        <div class="form-group"><label class="form-label">目的地名称</label><input class="form-input" id="tName" value="${travel?.name || ''}" /></div>
+        <div class="form-group"><label class="form-label">地点</label><input class="form-input" id="tLocation" value="${travel?.location || ''}" /></div>
+        <div class="form-group"><label class="form-label">状态</label>
+          <select class="form-select" id="tStatus">
+            <option value="want" ${travel?.status !== 'visited' ? 'selected' : ''}>想去</option>
+            <option value="visited" ${travel?.status === 'visited' ? 'selected' : ''}>已去过</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">评分（1-5）</label><input class="form-input" type="number" min="1" max="5" id="tRating" value="${travel?.rating || 5}" /></div>
+        <div class="form-group"><label class="form-label">最佳季节</label><input class="form-input" id="tSeason" value="${travel?.season || ''}" /></div>
+        <div class="form-group"><label class="form-label">推荐天数</label><input class="form-input" type="number" id="tDays" value="${travel?.days || ''}" /></div>
+        <div class="form-group"><label class="form-label">预算</label><input class="form-input" id="tBudget" value="${travel?.budget || ''}" /></div>
+        <div class="form-group"><label class="form-label">必玩景点</label><textarea class="form-textarea" id="tSpots">${travel?.spots || ''}</textarea></div>
+        <div class="form-group"><label class="form-label">美食推荐</label><textarea class="form-textarea" id="tFood">${travel?.food || ''}</textarea></div>
+        <div class="form-group"><label class="form-label">实用贴士</label><textarea class="form-textarea" id="tTips">${travel?.tips || ''}</textarea></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+          ${isEdit ? `<button class="btn btn-danger" onclick="deleteTravel(${travel.id});closeModal()">删除</button>` : ''}
+          <button class="btn btn-primary" onclick="saveTravel(${travel?.id || 'null'})">保存</button>
+        </div>
+      `);
+    }
+    function saveTravel(id) {
+      const obj = {
+        name: document.getElementById('tName').value.trim(),
+        location: document.getElementById('tLocation').value.trim(),
+        status: document.getElementById('tStatus').value,
+        rating: Math.min(5, Math.max(1, parseInt(document.getElementById('tRating').value) || 5)),
+        season: document.getElementById('tSeason').value.trim(),
+        days: parseInt(document.getElementById('tDays').value) || 0,
+        budget: document.getElementById('tBudget').value.trim(),
+        spots: document.getElementById('tSpots').value.trim(),
+        food: document.getElementById('tFood').value.trim(),
+        tips: document.getElementById('tTips').value.trim(),
+      };
+      if (!obj.name) return;
+      if (id) { const t = data.travels.find(x => x.id === id); Object.assign(t, obj); }
+      else { data.travels.push({ id: Date.now(), ...obj }); }
+      saveData(); closeModal(); renderTravel();
+    }
+
+    // ================= Purchase =================
+    const purchaseCats = { daily: '🥬 每日菜品', supply: '🧴 日常用品', snack: '🍪 零食饮料', other: '📦 其他' };
+    function renderPurchases() {
+      document.getElementById('statAllItems').textContent = data.purchases.length;
+      document.getElementById('statPending').textContent = data.purchases.filter(x => !x.done).length;
+      document.getElementById('statDone').textContent = data.purchases.filter(x => x.done).length;
+
+      const filtered = filters.purchase === 'all' ? data.purchases : data.purchases.filter(x => x.category === filters.purchase);
+      const list = document.getElementById('purchaseList');
+      if (!filtered.length) { list.innerHTML = '<div class="empty">暂无物品</div>'; return; }
+      list.innerHTML = filtered.map(p => `
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deletePurchase(${p.id})">🗑️ 删除</div>
+          <div class="swipe-content purchase-item ${p.done ? 'done' : ''}">
+            <div class="purchase-check ${p.done ? 'checked' : ''}" onclick="event.stopPropagation();togglePurchase(${p.id})">${p.done ? '✓' : ''}</div>
+            <div class="purchase-info">
+              <div class="purchase-title">${p.name}</div>
+              <div class="purchase-meta">${purchaseCats[p.category]} · ${p.date}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      setupSwipe();
+    }
+    function togglePurchase(id) { const p = data.purchases.find(x => x.id === id); if (p) { p.done = !p.done; saveData(); renderPurchases(); } }
+    function deletePurchase(id) { data.purchases = data.purchases.filter(x => x.id !== id); saveData(); renderPurchases(); }
+    function openPurchaseModal() {
+      showModal('🛒 添加物品', `
+        <div class="form-group"><label class="form-label">物品名称</label><input class="form-input" id="pName" /></div>
+        <div class="form-group"><label class="form-label">分类</label>
+          <select class="form-select" id="pCategory">
+            <option value="daily">🥬 每日菜品</option>
+            <option value="supply">🧴 日常用品</option>
+            <option value="snack">🍪 零食饮料</option>
+            <option value="other">📦 其他</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+          <button class="btn btn-primary" onclick="savePurchase()">保存</button>
+        </div>
+      `);
+    }
+    function savePurchase() {
+      const name = document.getElementById('pName').value.trim();
+      const category = document.getElementById('pCategory').value;
+      if (!name) return;
+      data.purchases.push({ id: Date.now(), name, category, date: new Date().toISOString().slice(0,10), done: false });
+      saveData(); closeModal(); renderPurchases();
+    }
+
+    // ================= Bills =================
+    const billTypeLabels = { expense: '支出', income: '收入', save: '存入' };
+    const billIcons = { expense: '💸', income: '💵', save: '🏦' };
+    const billCatIcons = { '餐饮':'🍔','交通':'🚗','购物':'🛍️','工资':'💼','娱乐':'🎮','住房':'🏠','医疗':'💊','教育':'📚','生活':'🧴','零食':'🍪','其他':'📦' };
+    function getCatIcon(cat) { return billCatIcons[cat] || '📦'; }
+
+    function renderBills() {
+      const now = new Date();
+      const ym = now.toISOString().slice(0,7);
+      let monthOut = 0, monthIn = 0, monthSave = 0;
+      const catStats = {};
+      data.bills.forEach(b => {
+        if (b.date.startsWith(ym)) {
+          if (b.type === 'expense') { monthOut += b.amount; catStats[b.category] = (catStats[b.category] || 0) + b.amount; }
+          if (b.type === 'income') monthIn += b.amount;
+          if (b.type === 'save') monthSave += b.amount;
+        }
+      });
+      document.getElementById('statMonthOut').textContent = '¥' + monthOut.toFixed(1);
+      document.getElementById('statMonthIn').textContent = '¥' + monthIn.toFixed(1);
+      document.getElementById('statMonthSave').textContent = '¥' + monthSave.toFixed(1);
+      document.getElementById('statMonthBalance').textContent = '¥' + (monthIn - monthOut - monthSave).toFixed(1);
+
+      // 分类统计
+      const catContainer = document.getElementById('billCategoryStats');
+      const catEntries = Object.entries(catStats).sort((a, b) => b[1] - a[1]);
+      if (!catEntries.length) {
+        catContainer.innerHTML = '<div class="empty">本月暂无支出记录</div>';
+      } else {
+        const maxAmount = catEntries[0][1];
+        catContainer.innerHTML = catEntries.map(([cat, amt]) => `
+          <div class="bill-cat-stat">
+            <div class="bill-cat-icon">${getCatIcon(cat)}</div>
+            <div class="bill-cat-name">${cat}</div>
+            <div class="bill-cat-bar"><div class="bill-cat-bar-fill" style="width:${(amt/maxAmount*100).toFixed(0)}%"></div></div>
+            <div class="bill-cat-amount">¥${amt.toFixed(1)}</div>
+          </div>
+        `).join('');
+      }
+
+      const filtered = filters.bill === 'all' ? data.bills : data.bills.filter(x => x.type === filters.bill);
+      const list = document.getElementById('billList');
+      if (!filtered.length) { list.innerHTML = '<div class="empty">暂无记录</div>'; return; }
+      list.innerHTML = filtered.map(b => `
+        <div class="swipe-item">
+          <div class="swipe-delete" onclick="deleteBill(${b.id})">🗑️ 删除</div>
+          <div class="swipe-content bill-list-item" onclick="editBill(${b.id})">
+            <div class="bill-icon-wrap ${b.type}">${b.icon || billIcons[b.type]}</div>
+            <div class="bill-info">
+              <div class="bill-title">${b.title}</div>
+              <div class="bill-meta">
+                <span class="bill-type-tag ${b.type}">${billTypeLabels[b.type]}</span>
+                ${b.category} · ${b.date}
+              </div>
+            </div>
+            <div class="bill-amount ${b.type === 'income' ? 'income' : b.type === 'save' ? 'save' : 'expense'}">${b.type === 'expense' ? '-' : '+'}¥${b.amount.toFixed(1)}</div>
+          </div>
+        </div>
+      `).join('');
+      setupSwipe();
+    }
+    function deleteBill(id) { data.bills = data.bills.filter(x => x.id !== id); saveData(); renderBills(); }
+    function openBillModal(b = null) {
+      const isEdit = !!b;
+      const cats = ['餐饮','交通','购物','工资','娱乐','住房','医疗','教育','生活','零食','其他'];
+      showModal(`📝 ${isEdit ? '修改' : '记一笔'}`, `
+        <div class="form-group"><label class="form-label">类型</label>
+          <select class="form-select" id="bType">
+            <option value="expense" ${b?.type === 'expense' ? 'selected' : ''}>💸 支出</option>
+            <option value="income" ${b?.type === 'income' ? 'selected' : ''}>💵 收入</option>
+            <option value="save" ${b?.type === 'save' ? 'selected' : ''}>🏦 存入</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">标题</label><input class="form-input" id="bTitle" value="${b?.title || ''}" /></div>
+        <div class="form-group"><label class="form-label">分类</label>
+          <select class="form-select" id="bCategory">
+            ${cats.map(c => `<option value="${c}" ${b?.category === c ? 'selected' : ''}>${getCatIcon(c)} ${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">金额</label><input class="form-input" type="number" id="bAmount" value="${b?.amount || ''}" /></div>
+        <div class="form-group"><label class="form-label">日期</label>
+          <div class="date-picker-wrap"><input class="form-input" type="hidden" id="bDate" value="${b?.date || new Date().toISOString().slice(0,10)}" /></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+          ${isEdit ? `<button class="btn btn-danger" onclick="deleteBill(${b.id});closeModal()">删除</button>` : ''}
+          <button class="btn btn-primary" onclick="saveBill(${b?.id || 'null'})">保存</button>
+        </div>
+      `);
+      openDatePicker('bDate', b?.date || new Date().toISOString().slice(0,10));
+    }
+    function editBill(id) { openBillModal(data.bills.find(x => x.id === id)); }
+    function saveBill(id) {
+      const type = document.getElementById('bType').value;
+      const title = document.getElementById('bTitle').value.trim();
+      const category = document.getElementById('bCategory').value;
+      const amount = parseFloat(document.getElementById('bAmount').value) || 0;
+      const date = document.getElementById('bDate').value;
+      if (!title || amount <= 0) return;
+      if (id) { const b = data.bills.find(x => x.id === id); if (b) Object.assign(b, { title, category, type, amount, date, icon: billIcons[type] }); }
+      else { data.bills.unshift({ id: Date.now(), title, category, type, amount, date, icon: billIcons[type] }); }
+      saveData(); closeModal(); renderBills();
+    }
+
+    // ================= Period =================
+    let periodCalMonth = new Date();
+    periodCalMonth.setDate(1);
+
+    // 本地时间 YYYY-MM-DD（避免 toISOString 的 UTC 跨日问题）
+    function localDateStr(d) {
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function localToday() {
+      const n = new Date();
+      return localDateStr(n);
+    }
+
+    function renderPeriod() {
+      const container = document.getElementById('periodCalendar');
+      if (!container) return;
+      const year = periodCalMonth.getFullYear();
+      const month = periodCalMonth.getMonth();
+      const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+      const dows = ['日','一','二','三','四','五','六'];
+      const today = localToday();
+
+      // 收集所有月经期日期（用本地时间，避免差一天）
+      const periodDays = new Set();
+      (data.periods || []).forEach(p => {
+        const start = new Date(p.start);
+        const end = new Date(p.end);
+        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+          periodDays.add(localDateStr(d));
+        }
+      });
+
+      // 预测下次经期（基于最后一次经期开始日 + 周期）
+      const predictDays = new Set();
+      if (data.periods && data.periods.length) {
+        const lastPeriod = data.periods[data.periods.length - 1];
+        const lastStart = new Date(lastPeriod.start);
+        const cycle = data.periodCycle || 28;
+        const length = data.periodLength || 5;
+        // 预测未来3次
+        for (let i = 1; i <= 3; i++) {
+          const predStart = new Date(lastStart);
+          predStart.setDate(predStart.getDate() + cycle * i);
+          const predEnd = new Date(predStart);
+          predEnd.setDate(predEnd.getDate() + length - 1);
+          for (let d = new Date(predStart); d <= predEnd; d.setDate(d.getDate() + 1)) {
+            predictDays.add(localDateStr(d));
+          }
+        }
+      }
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevDays = new Date(year, month, 0).getDate();
+
+      let html = `
+        <div class="mini-cal">
+          <div class="mini-cal-header">
+            <div class="mini-cal-title">${year}年 ${monthNames[month]}</div>
+            <div class="mini-cal-nav">
+              <button onclick="periodCalPrev()">‹</button>
+              <button onclick="periodCalToday()">今</button>
+              <button onclick="periodCalNext()">›</button>
+            </div>
+          </div>
+          <div class="mini-cal-grid">
+            ${dows.map(d => `<div class="mini-cal-dow">${d}</div>`).join('')}
+      `;
+      for (let i = firstDay - 1; i >= 0; i--) {
+        html += `<div class="mini-cal-day other-month">${prevDays - i}</div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const isToday = dateStr === today;
+        const isPeriod = periodDays.has(dateStr);
+        const isPredict = predictDays.has(dateStr);
+        const lunar = solarToLunar(dateStr);
+        const lunarShort = lunar.length <= 3 ? lunar : lunar.replace('月','').slice(0,4);
+        let cls = 'mini-cal-day';
+        if (isToday) cls += ' today';
+        if (isPeriod) cls += ' period';
+        if (isPredict && !isPeriod) cls += ' predict';
+        html += `<div class="${cls}" title="${lunar}${isPeriod ? ' · 月经期' : isPredict ? ' · 预测经期' : ''}"><span>${d}</span><span style="font-size:9px;opacity:.6;">${lunarShort}</span></div>`;
+      }
+      const totalCells = firstDay + daysInMonth;
+      const remaining = (7 - totalCells % 7) % 7;
+      for (let i = 1; i <= remaining; i++) {
+        html += `<div class="mini-cal-day other-month">${i}</div>`;
+      }
+      html += `</div></div>`;
+
+      // 状态信息
+      if (data.periods && data.periods.length) {
+        const last = data.periods[data.periods.length - 1];
+        const lastStart = new Date(last.start);
+        const cycle = data.periodCycle || 28;
+        const length = data.periodLength || 5;
+        const todayDate = new Date(localToday());
+        const nextStart = new Date(lastStart);
+        nextStart.setDate(nextStart.getDate() + cycle);
+        const daysToNext = Math.round((nextStart - todayDate) / 86400000);
+        html += `<div style="margin-top:16px;padding:14px;background:var(--surface-2);border-radius:var(--radius-sm);font-size:14px;line-height:2;">
+          <div>📊 上次经期：${last.start} ~ ${last.end}</div>
+          <div>🔄 平均周期：${cycle} 天 · 经期长度：${length} 天</div>
+          ${daysToNext > 0 ? `<div style="color:var(--accent);">⏰ 预计下次还有 ${daysToNext} 天</div>` : daysToNext === 0 ? `<div style="color:var(--accent);">⏰ 预计今天来大姨妈</div>` : `<div style="color:var(--text-secondary);">⏰ 预计已过 ${Math.abs(daysToNext)} 天</div>`}
+        </div>`;
+      }
+
+      container.innerHTML = html;
+
+      // 更新"是/否"按钮状态
+      const todayStr = today;
+      const isPeriodToday = periodDays.has(todayStr);
+      const yesBtn = document.getElementById('periodYes');
+      const noBtn = document.getElementById('periodNo');
+      if (isPeriodToday) {
+        yesBtn.classList.add('btn-primary');
+        yesBtn.classList.remove('btn-ghost');
+        noBtn.classList.add('btn-ghost');
+        noBtn.classList.remove('btn-primary');
+      } else {
+        noBtn.classList.add('btn-primary');
+        noBtn.classList.remove('btn-ghost');
+        yesBtn.classList.add('btn-ghost');
+        yesBtn.classList.remove('btn-primary');
+      }
+    }
+
+    function periodCalPrev() { periodCalMonth.setMonth(periodCalMonth.getMonth()-1); renderPeriod(); }
+    function periodCalNext() { periodCalMonth.setMonth(periodCalMonth.getMonth()+1); renderPeriod(); }
+    function periodCalToday() { periodCalMonth = new Date(); periodCalMonth.setDate(1); renderPeriod(); }
+
+    function setPeriodToday(yes) {
+      const today = localToday();
+      if (!data.periods) data.periods = [];
+      // 找到包含今天的经期段
+      const existingIdx = data.periods.findIndex(p => today >= p.start && today <= p.end);
+      if (yes) {
+        // 标记今天为经期开始（只在今天还没被标记时新增一段）
+        if (existingIdx === -1) {
+          const length = data.periodLength || 5;
+          const end = new Date();
+          end.setDate(end.getDate() + length - 1);
+          data.periods.push({ start: today, end: localDateStr(end) });
+        }
+        saveData(); renderPeriod();
+      } else {
+        // 取消：从所有经期段中移除今天的标记（删除包含今天的整段）
+        data.periods = data.periods.filter(p => !(today >= p.start && today <= p.end));
+        saveData(); renderPeriod();
+      }
+    }
+
+    // 清空全部经期记录
+    function clearPeriods() {
+      if (typeof confirm === 'function' && !confirm('确定清空所有经期记录吗？')) return;
+      data.periods = [];
+      saveData(); renderPeriod();
+    }
+
+    // 导出全部数据为 JSON 文件
+    function exportData() {
+      try {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `miaomiao-backup-${localToday()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        alert('导出失败：' + e.message);
+      }
+    }
+
+    // 从 JSON 文件导入数据
+    function importData() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'application/json,.json';
+      input.onchange = function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const obj = JSON.parse(ev.target.result);
+            if (typeof obj !== 'object' || obj === null) throw new Error('格式错误');
+            Object.assign(data, obj);
+            saveData();
+            refreshPage(currentPage);
+            alert('导入成功！数据已恢复。');
+          } catch (err) {
+            alert('导入失败：文件格式不正确。');
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    // ================= Diet =================
+    const foodCats = ['🍚 主食','🥩 肉类','🥬 蔬菜','🍎 水果','🥛 奶制品','🍪 零食','🥤 饮料','🍲 其他'];
+    const exerciseCats = ['🏃 跑步','🚶 快走','🚴 骑行','🏊 游泳','🏋️ 力量训练','🧘 瑜伽','⛹️ 球类','🤸 其他'];
+
+    // 常见食物热量库（每100g/每份的 kcal）
+    const foodDB = [
+      { name: '米饭', unit: '100g', kcal: 116, cat: '🍚 主食' },
+      { name: '面条(熟)', unit: '100g', kcal: 137, cat: '🍚 主食' },
+      { name: '馒头', unit: '100g', kcal: 223, cat: '🍚 主食' },
+      { name: '面包', unit: '100g', kcal: 313, cat: '🍚 主食' },
+      { name: '燕麦片', unit: '100g', kcal: 377, cat: '🍚 主食' },
+      { name: '红薯', unit: '100g', kcal: 99, cat: '🍚 主食' },
+      { name: '玉米', unit: '100g', kcal: 112, cat: '🍚 主食' },
+      { name: '鸡胸肉', unit: '100g', kcal: 133, cat: '🥩 肉类' },
+      { name: '瘦猪肉', unit: '100g', kcal: 143, cat: '🥩 肉类' },
+      { name: '瘦牛肉', unit: '100g', kcal: 106, cat: '🥩 肉类' },
+      { name: '鸡蛋', unit: '1个(60g)', kcal: 78, cat: '🥩 肉类' },
+      { name: '鱼肉(鲈鱼)', unit: '100g', kcal: 105, cat: '🥩 肉类' },
+      { name: '虾', unit: '100g', kcal: 87, cat: '🥩 肉类' },
+      { name: '排骨', unit: '100g', kcal: 278, cat: '🥩 肉类' },
+      { name: '豆腐', unit: '100g', kcal: 81, cat: '🥬 蔬菜' },
+      { name: '西兰花', unit: '100g', kcal: 36, cat: '🥬 蔬菜' },
+      { name: '白菜', unit: '100g', kcal: 17, cat: '🥬 蔬菜' },
+      { name: '西红柿', unit: '100g', kcal: 19, cat: '🥬 蔬菜' },
+      { name: '黄瓜', unit: '100g', kcal: 16, cat: '🥬 蔬菜' },
+      { name: '生菜', unit: '100g', kcal: 13, cat: '🥬 蔬菜' },
+      { name: '胡萝卜', unit: '100g', kcal: 39, cat: '🥬 蔬菜' },
+      { name: '土豆', unit: '100g', kcal: 77, cat: '🥬 蔬菜' },
+      { name: '苹果', unit: '1个(200g)', kcal: 104, cat: '🍎 水果' },
+      { name: '香蕉', unit: '1根(120g)', kcal: 93, cat: '🍎 水果' },
+      { name: '橙子', unit: '1个(200g)', kcal: 94, cat: '🍎 水果' },
+      { name: '西瓜', unit: '100g', kcal: 30, cat: '🍎 水果' },
+      { name: '葡萄', unit: '100g', kcal: 67, cat: '🍎 水果' },
+      { name: '牛奶', unit: '1杯(250ml)', kcal: 163, cat: '🥛 奶制品' },
+      { name: '酸奶', unit: '1杯(150g)', kcal: 100, cat: '🥛 奶制品' },
+      { name: '奶酪', unit: '100g', kcal: 328, cat: '🥛 奶制品' },
+      { name: '薯片', unit: '1包(50g)', kcal: 266, cat: '🍪 零食' },
+      { name: '巧克力', unit: '100g', kcal: 546, cat: '🍪 零食' },
+      { name: '饼干', unit: '100g', kcal: 433, cat: '🍪 零食' },
+      { name: '坚果(混合)', unit: '30g', kcal: 180, cat: '🍪 零食' },
+      { name: '可乐', unit: '1罐(330ml)', kcal: 140, cat: '🥤 饮料' },
+      { name: '奶茶', unit: '1杯(500ml)', kcal: 280, cat: '🥤 饮料' },
+      { name: '咖啡(黑)', unit: '1杯(350ml)', kcal: 5, cat: '🥤 饮料' },
+      { name: '豆浆', unit: '1杯(300ml)', kcal: 45, cat: '🥤 饮料' },
+      { name: '啤酒', unit: '1罐(330ml)', kcal: 142, cat: '🥤 饮料' },
+    ];
+
+    // 运动消耗库（每30分钟/每小时的 kcal，按60kg体重参考）
+    const exerciseDB = [
+      { name: '跑步', unit: '30分钟', kcal: 240, cat: '🏃 跑步' },
+      { name: '快走', unit: '30分钟', kcal: 150, cat: '🚶 快走' },
+      { name: '骑行', unit: '30分钟', kcal: 200, cat: '🚴 骑行' },
+      { name: '游泳', unit: '30分钟', kcal: 250, cat: '🏊 游泳' },
+      { name: '力量训练', unit: '30分钟', kcal: 180, cat: '🏋️ 力量训练' },
+      { name: '瑜伽', unit: '30分钟', kcal: 100, cat: '🧘 瑜伽' },
+      { name: '打篮球', unit: '30分钟', kcal: 220, cat: '⛹️ 球类' },
+      { name: '打羽毛球', unit: '30分钟', kcal: 170, cat: '⛹️ 球类' },
+      { name: '跳绳', unit: '30分钟', kcal: 300, cat: '🤸 其他' },
+      { name: '健身操', unit: '30分钟', kcal: 200, cat: '🤸 其他' },
+      { name: '爬楼梯', unit: '30分钟', kcal: 200, cat: '🤸 其他' },
+      { name: '太极拳', unit: '30分钟', kcal: 120, cat: '🤸 其他' },
+    ];
+
+    function renderDiet() {
+      const today = new Date().toISOString().slice(0,10);
+      const todayLogs = (data.dietLogs || []).filter(l => l.date === today);
+      const intake = todayLogs.filter(l => l.type === 'food').reduce((s, l) => s + l.calories, 0);
+      const burn = todayLogs.filter(l => l.type === 'exercise').reduce((s, l) => s + l.calories, 0);
+      const net = intake - burn;
+      const target = data.dietTarget || 1800;
+      document.getElementById('statDietIntake').textContent = intake;
+      document.getElementById('statDietBurn').textContent = burn;
+      document.getElementById('statDietNet').textContent = net;
+      document.getElementById('statDietTarget').textContent = target;
+
+      const foodList = document.getElementById('dietFoodList');
+      const foodLogs = todayLogs.filter(l => l.type === 'food');
+      if (!foodLogs.length) { foodList.innerHTML = '<div class="empty">今天还没有饮食记录</div>'; }
+      else {
+        foodList.innerHTML = foodLogs.map(l => `
+          <div class="swipe-item">
+            <div class="swipe-delete" onclick="deleteDietLog(${l.id})">🗑️ 删除</div>
+            <div class="swipe-content bill-list-item" onclick="editDietLog(${l.id})">
+              <div class="bill-icon-wrap expense">🍎</div>
+              <div class="bill-info">
+                <div class="bill-title">${l.name}</div>
+                <div class="bill-meta">饮食 · ${l.date}</div>
+              </div>
+              <div class="bill-amount expense">+${l.calories} kcal</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const exList = document.getElementById('dietExerciseList');
+      const exLogs = todayLogs.filter(l => l.type === 'exercise');
+      if (!exLogs.length) { exList.innerHTML = '<div class="empty">今天还没有运动记录</div>'; }
+      else {
+        exList.innerHTML = exLogs.map(l => `
+          <div class="swipe-item">
+            <div class="swipe-delete" onclick="deleteDietLog(${l.id})">🗑️ 删除</div>
+            <div class="swipe-content bill-list-item" onclick="editDietLog(${l.id})">
+              <div class="bill-icon-wrap income">🏃</div>
+              <div class="bill-info">
+                <div class="bill-title">${l.name}</div>
+                <div class="bill-meta">运动 · ${l.date}</div>
+              </div>
+              <div class="bill-amount income">-${l.calories} kcal</div>
+            </div>
+          </div>
+        `).join('');
+      }
+      setupSwipe();
+    }
+    function deleteDietLog(id) { data.dietLogs = data.dietLogs.filter(x => x.id !== id); saveData(); renderDiet(); }
+    function editDietLog(id) { openDietModal(null, data.dietLogs.find(x => x.id === id)); }
+
+    function openDietModal(defaultType, log = null) {
+      const isEdit = !!log;
+      const type = log?.type || defaultType || 'food';
+      const today = new Date().toISOString().slice(0,10);
+      const db = type === 'food' ? foodDB : exerciseDB;
+      showModal(`${type === 'food' ? '🍎' : '🏃'} ${isEdit ? '修改' : '记录'}${type === 'food' ? '饮食' : '运动'}`, `
+        <div class="form-group"><label class="form-label">类型</label>
+          <select class="form-select" id="dType" onchange="switchDietType()">
+            <option value="food" ${type === 'food' ? 'selected' : ''}>🍎 饮食</option>
+            <option value="exercise" ${type === 'exercise' ? 'selected' : ''}>🏃 运动</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">从${type === 'food' ? '食物' : '运动'}库选择（自动填入热量）</label>
+          <select class="form-select" id="dPreset" onchange="applyDietPreset()">
+            <option value="">— 手动输入 —</option>
+            ${db.map((item, i) => `<option value="${i}">${item.name} (${item.unit}) · ${item.kcal}kcal</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">名称</label><input class="form-input" id="dName" value="${log?.name || ''}" placeholder="${type === 'food' ? '如：燕麦牛奶' : '如：跑步'}" /></div>
+        <div class="form-group"><label class="form-label">份量（选填，按倍数计算）</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input class="form-input" type="number" id="dPortion" value="1" min="0.1" step="0.1" style="flex:1;" placeholder="份量倍数" oninput="onPortionChange()" />
+            <span id="dUnitHint" style="font-size:13px;color:var(--text-secondary);white-space:nowrap;">份</span>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">分类</label>
+          <select class="form-select" id="dCategory">
+            ${(type === 'food' ? foodCats : exerciseCats).map(c => `<option value="${c}" ${log?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">热量 (kcal)</label><input class="form-input" type="number" id="dCalories" value="${log?.calories || ''}" placeholder="自动计算或手动输入" /></div>
+        <div class="form-group"><label class="form-label">日期</label>
+          <div class="date-picker-wrap"><input class="form-input" type="hidden" id="dDate" value="${log?.date || today}" /></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+          ${isEdit ? `<button class="btn btn-danger" onclick="deleteDietLog(${log.id});closeModal()">删除</button>` : ''}
+          <button class="btn btn-primary" onclick="saveDietLog(${log?.id || 'null'})">保存</button>
+        </div>
+      `);
+      openDatePicker('dDate', log?.date || today);
+    }
+    function applyDietPreset() {
+      const type = document.getElementById('dType').value;
+      const db = type === 'food' ? foodDB : exerciseDB;
+      const idx = document.getElementById('dPreset').value;
+      if (idx === '') return;
+      const item = db[parseInt(idx)];
+      document.getElementById('dName').value = item.name;
+      document.getElementById('dCategory').value = item.cat;
+      document.getElementById('dUnitHint').textContent = item.unit;
+      const portion = parseFloat(document.getElementById('dPortion').value) || 1;
+      document.getElementById('dCalories').value = Math.round(item.kcal * portion);
+    }
+    function onPortionChange() {
+      const type = document.getElementById('dType').value;
+      const db = type === 'food' ? foodDB : exerciseDB;
+      const idx = document.getElementById('dPreset').value;
+      if (idx === '') return;
+      const item = db[parseInt(idx)];
+      const portion = parseFloat(document.getElementById('dPortion').value) || 1;
+      document.getElementById('dCalories').value = Math.round(item.kcal * portion);
+    }
+    function switchDietType() {
+      const type = document.getElementById('dType').value;
+      const db = type === 'food' ? foodDB : exerciseDB;
+      const presetSel = document.getElementById('dPreset');
+      presetSel.innerHTML = '<option value="">— 手动输入 —</option>' + db.map((item, i) => `<option value="${i}">${item.name} (${item.unit}) · ${item.kcal}kcal</option>`).join('');
+      document.getElementById('dName').value = '';
+      document.getElementById('dCalories').value = '';
+      document.getElementById('dCategory').innerHTML = (type === 'food' ? foodCats : exerciseCats).map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+    function saveDietLog(id) {
+      const type = document.getElementById('dType').value;
+      const name = document.getElementById('dName').value.trim();
+      const category = document.getElementById('dCategory').value;
+      const calories = parseInt(document.getElementById('dCalories').value) || 0;
+      const date = document.getElementById('dDate').value;
+      if (!name || calories <= 0) return;
+      if (id) { const l = data.dietLogs.find(x => x.id === id); if (l) Object.assign(l, { type, name, category, calories, date }); }
+      else { data.dietLogs.push({ id: Date.now(), type, name, category, calories, date }); }
+      saveData(); closeModal(); renderDiet();
+    }
+
+
+    function showModal(title, content) {
+      document.getElementById('modalContent').innerHTML = `<h3>${title}</h3>${content}`;
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
+
+    // ================= Filters =================
+    function setupFilters(containerId, key, renderFn) {
+      document.getElementById(containerId).addEventListener('click', e => {
+        if (e.target.classList.contains('badge')) {
+          document.querySelectorAll(`#${containerId} .badge`).forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          filters[key] = e.target.dataset.filter;
+          renderFn();
+        }
+      });
+    }
+
+    // ================= Init =================
+    function init() {
+      renderSidebar();
+      updateClock();
+      setInterval(updateClock, 1000);
+      initLocationAndWeather();
+      syncAutoTodos();
+      renderTodos();
+      renderRecipes();
+      renderTravel();
+      renderPurchases();
+      renderBills();
+      renderMemories();
+      renderCalendar();
+      renderDiet();
+      renderPeriod();
+      setupFilters('travelFilters', 'travel', renderTravel);
+      setupFilters('purchaseFilters', 'purchase', renderPurchases);
+      setupFilters('billFilters', 'bill', renderBills);
+    }
+    init();
+  </script>
+
+
+</body></html>
